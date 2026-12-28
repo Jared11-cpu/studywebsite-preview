@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-4Y37/qpP8icLEIhyd1f1+BzEWW7VOOPctq9XK7zO5HY='; style-src 'sha256-PxEDm1gN35Gdh+dRRKuwWVvx+AFPlu0GHw4D2mGHaqU='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-vIHNvuztVf5oCLVEYpAPye8/ZoW2j9008kn84w3z4Hg='; style-src 'sha256-vMmKxMcbG4UAYA9H+PZadwvYJ55zLJtSaB3xQdQnRgg='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>期末复习站</title>
 <style>/* ============================================================================
@@ -1888,7 +1888,39 @@ body:not(.is-home) main[data-page=wrong] .sheet:has(.emptyReview){
  .atlasHead input{flex-basis:100%}
  .atlasHead{gap:5px}
  .atlasTools{padding-bottom:0;justify-content:space-between}
+}/* Interactive circuit */
+.atlasBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;background:var(--canvas);color:var(--ink-secondary);font-size:14px;border-bottom:1px solid var(--line)}
+.atlasBar b,.atlasTools span{font:600 13px ui-monospace,Consolas,monospace;color:var(--accent-link);letter-spacing:.06em}
+.atlasBar b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok-solid);margin-right:8px}
+.atlas .atlasScroll #kgSvg{background-color:var(--surface);background-image:radial-gradient(var(--line-strong) .9px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:18px 18px,108px 108px,108px 108px}
+.atlas .atlasCable{cursor:pointer}
+.atlas .atlasHit{stroke:transparent;fill:none;stroke-width:17;pointer-events:stroke}
+.atlas #kgSvg .kgEdge{stroke:color-mix(in srgb,var(--accent-link) 25%,var(--tertiary));stroke-width:1.9}
+.atlas #kgSvg .atlasCable:is(:hover,:focus-visible,.tracing) .kgEdge{stroke:var(--accent-link);opacity:1;stroke-width:4;stroke-dasharray:10 4}
+.atlas #kgSvg .atlasCable:focus-visible{outline:none}
+.atlas .kgNode .atlasTarget{fill:transparent;stroke:none}
+.atlas .kgNode:is(:hover,:focus-visible,.is-selected) .atlasTarget{fill:var(--surface);stroke:var(--tone);stroke-width:1.6}
+.atlas .kgNode .orbit{fill:var(--surface);stroke:var(--tone);stroke-width:1.5;opacity:1}
+.atlas .kgNode:is(:hover,:focus-visible,.is-selected,.is-neighbor) .orbit{opacity:1;stroke-width:3}
+.atlas .atlasPins,.atlas .atlasGlyph{fill:none;stroke:var(--tone);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.atlas .atlasGlyph{stroke:var(--surface);stroke-width:2.25}
+.atlas .kgNode text{font-weight:500}
+.atlas .atlasTools{border-top:1px solid var(--line);padding:6px 14px;gap:16px}
+.atlas .atlasKey{border-top:1px solid var(--line);padding:6px 14px}
+.atlas .atlasClose{display:block;margin-left:auto;color:var(--accent-link);font-size:14px}
+.atlas .atlasRoute{background:var(--steps-bg);padding:12px;border-radius:14px;font-size:14px}
+.atlas .atlasRoute button{white-space:normal;text-align:left}
+@media(prefers-reduced-motion:no-preference){
+ .atlas #kgSvg .atlasCable:is(:hover,:focus-visible,.tracing) .kgEdge{animation:atlasFlow 1.3s linear infinite}
+ @keyframes atlasFlow{to{stroke-dashoffset:-28}}
 }
+.atlas .kgNode .atlasTarget{pointer-events:none}
+.atlas .kgNode .orbit{stroke-width:2;pointer-events:all}
+.atlas .kgNode text{pointer-events:bounding-box}
+.atlas #kgSvg .atlasCable.is-hidden{display:none}
+.atlas #atlasAll{margin-left:auto;border-radius:10px;border:1px solid var(--line-strong);padding:5px 12px;color:var(--accent-link);background:var(--surface)}
+.atlas #atlasAll[aria-pressed=true]{background:var(--accent-link);color:var(--surface)}
+.atlas .atlasBar{padding-block:5px}
 .is-home .shelf .book .front{display:flex;gap:clamp(10px,1.1vw,16px);align-items:flex-start}
 .shelf .book .front .spine{min-width:0;flex:1}
 .shelf .book .subjectMark{display:block;width:clamp(50px,5vw,70px);height:auto;flex:none;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(14,86,188,.2))}
@@ -2324,7 +2356,6 @@ globalThis.cpuSteps = function cpuSteps(op, a, b) {
   return ()=>{stop();abort.abort()}
  }
 })()
-
 
 ;
 const securityChapters=[["安全控制",[["安全目标与身份鉴别","把问题拆成三个判断。先确认来访者是谁，再判断可以读写哪些数据，最后留下可追查的操作记录。保密性关注泄露，完整性关注篡改，可用性关注服务能否正常提供。","口令属于知道的秘密，一次性验证码会随时间或使用而变化。智能卡属于持有物，指纹和人脸属于生物特征。刷卡后再验证指纹，组合了两类证据。","两次输入同一口令仍是同一种因素。身份验证通过也不能推出用户有成绩表的修改权。","学生已通过人脸验证，但修改成绩时被拒绝，哪一步生效了？","身份鉴别已经成功，拦下修改的是授权检查。应核对用户角色、数据对象和 UPDATE 权限。",false],["自主与强制存取控制","自主存取控制 DAC 由有授权资格的主体分配对象权限。强制存取控制 MAC 由系统按主体许可级别、对象安全标记及策略规则判断，个人不能自行越过规则。","场景一，表负责人用 DCL 的 GRANT 给教务员查询权，之后用 REVOKE 收回。场景二，系统按公开、内部、机密等标签限制访问，即使负责人同意也须满足策略。","有使用权不代表有转授权。密级比较还要看操作类型，不能用同一个大小关系解释读与写。","负责人同意共享，但系统因文件密级拒绝访问，体现哪种控制？","MAC。题干的决定因素是系统强制执行的安全标记规则。若题干只描述有权者自行分配对象权限，才对应 DAC。",false],["视图的行与列边界","把可见范围拆成投影和筛选。SELECT 后的字段决定能看哪些列，WHERE 决定哪些行出现。为不同群体建立不同视图，再只授予所需的视图访问权。","对全校学生表只选择学号和姓名，并限制院系为数学系，就能隐藏电话列和其他院系的记录。使用定义者权限的视图还要检查定义者拥有的权限范围。","视图没有删除底表数据。若用户仍有直接读取底表的权限，单独建立视图不能形成完整的访问边界。","只允许查询本院名单，创建视图后还要检查什么？","核对视图列清单与筛选条件，授予视图查询权，并排除经其他角色或底表直接取得额外数据的路径。",false],["审计跟踪与责任定位","审计用于回答谁在什么时间对哪个对象做了什么、结果如何。按策略记录登录、读取、修改及删除事件，并保护审计记录的完整性和保留期限。","排查误改成绩时，将登录事件、会话标识、受影响对象和操作结果按时间对齐。若需还原旧值，还要依靠备份或变更记录。","审计记录是否覆盖读取取决于策略。只记录写入的变更日志无法完整回答谁查看过数据。","查清昨天谁读过某张表，应优先查哪类记录？","先查已启用并覆盖查询的审计记录，核对主体、时间、对象和执行结果。若当时没有采集，事后开启也无法补回历史。",false],["数据加密与密钥管理","传输加密保护客户端与服务端之间的数据。静态加密覆盖存储介质、备份等落盘内容。两者覆盖不同环节，密钥应与密文分开管理并有恢复方案。","教务系统连接数据库时使用经过验证的 TLS，备份文件单独加密，并在隔离环境中用授权密钥验证恢复。","加密无法纠正过大的业务权限。服务端正常解密以后，拥有查询权的账户仍可能看到明文。","连接已经加密，导出的未加密备份是否也受保护？","没有。连接保护止于传输通道，落盘的导出文件要单独加密和控制访问，还需确保恢复时能取得相应密钥。",true]]],["权限管理",[["五类权限表 · 从对象找范围","mysql.user 记录静态全局权限，mysql.db 对应库，mysql.tables_priv 对应表，mysql.columns_priv 对应列，mysql.procs_priv 对应存储例程。","查成绩列沿全局、库、表、列核对。调用存储过程则查全局、库和例程。","五类表不涵盖全部授权来源，动态全局权限另见 mysql.global_grants。","只看列权限表，没找到记录，能断定该列不能读吗？","不能。还要核对更大范围的授权、已激活角色及适用的权限限制。",false],["mysql.user · 谁在连接","User 表示用户名，Host 表示允许连接的来源。两者共同标识账号。Select_priv、Insert_priv 等字段记录静态全局权限，Y 表示授予，N 表示本项未授予。","同名的 learner 分别来自 localhost 和 lab.example，可对应两个独立账号。","不能只凭 User 识别账户。authentication_string 存放认证插件使用的凭据数据，其格式由插件决定，不能当作可直接查看的明文。","某账号的 Select_priv 为 N，但能查询指定表，矛盾吗？","不矛盾。该行没有授予全局查询权，账号仍可能从库、表、列或已激活角色获得权限。",false],["mysql.db · 哪个库可用","Host 和 User 定位账号，Db 指定库。Select_priv、Update_priv 和 Delete_priv 分别控制库级查询、更新和删除记录。","Db 为 school，Select_priv 为 Y，Update_priv 为 N。本行授予 school 库各表的查询权，未授予库级更新权。","Delete_priv 控制删除记录，删除整张表看 Drop_priv。","某库的 Update_priv 为 N，能否断定账户不能改该库任何一张表？","不能。N 只表示这一行未授予库级更新权，还要核对全局、表、列和已启用的角色。",false],["mysql.tables_priv · 整表还是部分列","Host、User、Db、Table_name 定位账号和表。Table_priv 记录整表权限，Column_priv 汇总列权限种类。","Table_priv 含 Select，Column_priv 含 Update，表示整表可查，另有列可更新。","表名 tables_priv 带 s，字段 Table_priv 不带 s。","表级记录里的 Column_priv 含 Update，能否据此确定可修改哪一列？","不能。汇总字段没有记录具体列名。需要在 mysql.columns_priv 中逐列检查 Column_name 与 Column_priv。",false],["mysql.columns_priv · 精确到哪一列","在 Host、User、Db、Table_name 之外，Column_name 指定具体列。Column_priv 可包含 Select、Insert、Update 和 References，分别表示查询、插入、更新及外键引用权限。","成绩表 score 列获 Select 和 Update，可读写分数。","按列授权不能用来授予 Delete。删除一行会影响整条记录。","仅能查询 score 列，能同查姓名吗？","不能。查询还引用了姓名列，必须另有覆盖该列的查询权限。",false],["mysql.procs_priv · 能调用还是能修改","Host、User、Db、Routine_name、Routine_type 定位账号和例程。类型 PROCEDURE 为过程，FUNCTION 为函数。","Proc_priv 可包含 Execute、Alter Routine、Grant，分别表示执行、修改例程及授予相应权限。若只有 Execute，可调用该对象，但不能据此改定义或转授。","表名 procs_priv，字段 Proc_priv。能执行未必能修改。","过程 calc 的 Execute 授权能用于同名函数吗？","不能。Routine_type 不同，权限分开。",false],["创建账户与初始权限","MySQL 8.0 将创建账户和授予权限分成两步。新账户默认没有业务对象权限。下例从 8.0.18 起可用，由服务器生成随机口令，练习记录中不要抄录返回的口令。","CREATE USER 'reader'@'localhost' IDENTIFIED BY RANDOM PASSWORD;\nSHOW GRANTS FOR 'reader'@'localhost';","看到 GRANT USAGE ON *.* 不能解释为可以使用全部数据库。USAGE 表示该项没有实际权限。MySQL 8.0 也不能靠 GRANT 顺便创建不存在的账户。","新建账户只显示 USAGE，且没有其他角色或授权。它能否查询 school.student？如何只补齐这张表的查询权限？","不能。创建账户只建立身份，未赋予业务表查询权。由有权授权的管理员执行 GRANT SELECT ON school.student TO 'reader'@'localhost'，无需授予整个 school 库。",false],["用户名相同，来源不同","账户由用户名和来源主机共同标识，localhost 表示本机。旧式写法中 % 可匹配任意来源，也可放在地址前缀后表示该前缀范围。MySQL 8.0.35 起已弃用主机名通配符，新配置宜限定具体来源。服务器按匹配规则选择一条账户记录进行认证和权限检查，多个同名账户的权限不会自动叠加。","SHOW GRANTS FOR 'reader'@'localhost';\nSHOW GRANTS FOR 'reader'@'lab.example';\n在直接登录的会话中执行 SELECT USER(), CURRENT_USER()，比较连接身份和实际匹配的账户。","不要把 'reader@localhost' 写成完整账户名。用户名与主机应分开加引号；遗漏主机也不能视为只允许本机连接。","假设两个同名账户都已存在，只有 lab.example 那个能查成绩。登录后 CURRENT_USER() 返回 reader@localhost，此时能否借用另一账户的查询权？","不能。有效身份是 'reader'@'localhost'。检查该完整账户的直接授权和当前角色，不能只按 reader 这个名字汇总权限。",false],["改密、更名与调整来源","修改认证信息用 ALTER USER。要更换用户名、主机或两者，使用 RENAME USER 并把旧、新账户名完整写出。重命名会迁移账户已有的授权，但不会自动重写存储对象的 DEFINER。","以下改密语法适用于 8.0.18 及以上，假设目标账户尚不存在。\nALTER USER 'reader'@'localhost' IDENTIFIED BY RANDOM PASSWORD;\nRENAME USER 'reader'@'localhost' TO 'reviewer'@'lab.example';","删除旧账户再新建会丢失原账户的直接授权。更名前应检查依赖该身份的视图与例程，避免遗留无效定义者。","仅把 'reader'@'localhost' 的允许来源改成 lab.example，保留用户名和权限，应该怎样写？","RENAME USER 'reader'@'localhost' TO 'reader'@'lab.example'。TO 两侧的用户名相同，变化的是主机部分。完成后用新身份执行 SHOW GRANTS FOR 'reader'@'lab.example' 核对授权。",false],["暂停登录与永久删除","临时停用选 ACCOUNT LOCK，恢复时用 ACCOUNT UNLOCK。锁定阻止新的登录，保留账户及已有权限。DROP USER 用于正式撤销账户及其授权，三个动作的目的不同。","临时停用后再恢复，依次练习以下两句。\nALTER USER 'reader'@'localhost' ACCOUNT LOCK;\nALTER USER 'reader'@'localhost' ACCOUNT UNLOCK;\n若题意明确永久删除，另写 DROP USER 'reader'@'localhost'。","锁定不会自动中断已建立的会话。删除账户前还应处理其作为 DEFINER 的对象，不能把删账户当成删除相关表或视图。","学期结束后暂停某助教账户，新学期要保留全部原权限。应写哪两条语句？已经连接的会话是否立刻失效？","先执行 ALTER USER 'helper'@'localhost' ACCOUNT LOCK，恢复时执行 ALTER USER 'helper'@'localhost' ACCOUNT UNLOCK。旧连接不会仅因锁定立即断开。",false],["GRANT 的操作与范围","把授权句拆成动作、对象、接受者三部分。接受者可以是用户或角色。CREATE 创建对象，DROP 移除对象。SELECT 查行，INSERT 增行，UPDATE 改值，DELETE 删行。*.* 表示全局，school.* 表示整个库，school.score 表示单张表。","允许查询全库，但只允许向成绩表追加记录。\nGRANT SELECT ON school.* TO 'reader'@'localhost';\nGRANT INSERT ON school.score TO 'reader'@'localhost';","ALL PRIVILEGES 的范围受 ON 后的对象限制，也不自动包含转授权限。DELETE 删除记录，DROP 删除表结构，二者不能互换。","仅有 school.* 的 SELECT 和 school.score 的 INSERT。能查询 school.student、给 school.score 新增一行、改写一行旧成绩吗？","前两项可以，改写旧成绩不行。库级 SELECT 涵盖该库的学生表，成绩表上的 INSERT 只支持新增，修改旧成绩另需相应的 UPDATE 权限。",false],["列级修改与条件读取","列清单紧跟具体权限。更新时要区分被改写的列与只在条件或表达式中读取的列。给指定列赋常量需要该列的 UPDATE，对只读的筛选列还需 SELECT。","GRANT UPDATE (score), SELECT (sid) ON school.grade TO 'marker'@'localhost';\n该账户可执行 UPDATE school.grade SET score = 88 WHERE sid = 7。","列级 UPDATE 限定能改哪些列，不能限定能改哪些行。给一个人改 score 的权限，不等于只允许他改自己班的成绩。","只允许按学号查找学生并把 remark 改为常量，不能改学号，不额外开放整表查询。怎样授予最少的列权限？","GRANT UPDATE (remark), SELECT (sid) ON school.grade TO 'marker'@'localhost'。remark 是赋值目标，sid 只出现在筛选条件中，不需要 UPDATE (sid)。",false],["允许转授与撤销转授权","给出某项权限时加 WITH GRANT OPTION，受让者可以在相应范围内再授权。转授权按权限层级生效，必须连同账户在这一层已有的其他权限一起评估。","假设 tutor 和 reader 均已创建，tutor 原先没有其他业务权限。管理员执行 GRANT SELECT ON school.course TO 'tutor'@'localhost' WITH GRANT OPTION。随后 tutor 可执行 GRANT SELECT ON school.course TO 'reader'@'localhost'。","能够转授 SELECT 不代表能授予自己没有的 DELETE。角色成员资格的再授予另用 WITH ADMIN OPTION。","tutor 持有课程表查询权及转授权，已经授权给 reader。如何让 tutor 继续查课程表却不能再转授？此前已给 reader 的查询权是否会自动消失？","REVOKE GRANT OPTION ON school.course FROM 'tutor'@'localhost'。这条语句保留查询权。reader 先前获得的权限不会因此自动消失，如需收回应另行撤销。",false],["用视图限制行和列","视图通过投影限制可见列，通过 WHERE 限制可见行。SQL SECURITY DEFINER 模式下，调用者需有视图权限，访问底表所需的权限按定义者身份检查。","CREATE SQL SECURITY DEFINER VIEW school.v_pass AS SELECT sid, score FROM school.grade WHERE score >= 60;\nGRANT SELECT ON school.v_pass TO 'reader'@'localhost';","若同时给 reader 整库 SELECT，它就可能绕开视图直接访问底表。SHOW VIEW 用于查看视图定义，不能替代 SELECT。","底表含 sid、score 和 remark，只有两行，成绩分别是 58 和 83。定义者有足够权限，reader 只能查询筛选 score ≥ 60 且仅显示 sid、score 的视图。查询视图能看到哪些信息？","只看到 83 分那一行的 sid 和 score。58 分被 WHERE 排除，remark 未在投影中。reader 没有直接查询底表的权限。",false],["执行存储过程与存储函数","执行已存在的存储例程用 EXECUTE。授权时要区分 PROCEDURE 和 FUNCTION；调用时过程使用 CALL，函数放入表达式。例程内部访问表时还要看它的安全上下文。","GRANT EXECUTE ON PROCEDURE school.refresh_summary TO 'worker'@'localhost';\nGRANT EXECUTE ON FUNCTION school.grade_band TO 'worker'@'localhost';\n分别调用 CALL school.refresh_summary() 和 SELECT school.grade_band(86)。","CREATE ROUTINE 用于创建例程，不能代替对指定现有例程的执行授权。SQL SECURITY INVOKER 下还需按调用者身份检查内部操作权限。","仅允许执行已存在的函数 school.calc_total，不授予同库其他例程的执行权。怎么写？用 CALL 调它合适吗？","GRANT EXECUTE ON FUNCTION school.calc_total TO 'worker'@'localhost'。函数应在表达式中调用，例如单参数函数用 SELECT school.calc_total(7)。CALL 用于过程。",false],["撤权后为什么还能查询","用 SHOW GRANTS 查看当前账户。排查从实际身份开始，再核对对象层级与角色。SHOW GRANTS FOR 可查看直接授权和角色分配；要展开已授予角色提供的权限，可追加 USING 并指定角色。","SHOW GRANTS FOR 'reader'@'localhost';\nREVOKE SELECT ON school.grade FROM 'reader'@'localhost';\nSHOW GRANTS FOR 'reader'@'localhost';\n重新连接后用 SELECT CURRENT_USER(), CURRENT_ROLE() 核对身份和活动角色。","REVOKE 后接 FROM，GRANT 后接 TO。收回表级授权不会抹掉独立存在的库级 SELECT，也不等于给这张表设置了拒绝规则。","某账户既有 school.* 的 SELECT，又单独获得 school.grade 的 SELECT。撤销表级 SELECT 后还能查询成绩表，原因是什么？","库级 SELECT 仍覆盖成绩表。若只能读课程表，先评估库级授权的其他用途，经确认后撤掉库级 SELECT，改授 school.course 的 SELECT，并检查是否还通过角色或全局权限获得访问权。",false]]],["日志",[["二进制日志记录什么","binlog 是服务器层的变更事件流，记录建表等结构变更及数据修改，可供复制和按时间点恢复。普通只读查询通常不产生变更事件。","某次会话先查询库存，再提交一次库存调整。核对库存演变时重点找已提交的更新事件，调查客户端发过哪些查询则查看通用查询日志。","InnoDB 回滚的纯事务修改通常不会写入 binlog。非事务表的改动无法随事务撤销，不能套用这一结论。","为什么不能靠 binlog 统计商品详情页被查询了几次？","普通 SELECT 不改变数据，变更事件流无法完整反映读取次数。应从访问记录或查询统计获取。",false],["检查开关、文件基名与索引","log_bin 表示是否启用二进制日志。log_bin_basename 给出包含路径的文件基名，log_bin_index 指向维护日志文件清单的索引文件。","先读变量，再核对现存日志。\nSELECT @@GLOBAL.log_bin, @@GLOBAL.log_bin_basename, @@GLOBAL.log_bin_index;\nSHOW BINARY LOGS;","基名后还要附编号才能定位具体文件。索引文件列出文件名，不保存完整事件。","恢复记录只写位置 846，缺少什么？","还需对应的日志文件名。不同编号的文件都可能包含相同位置，恢复坐标必须能唯一定位。",false],["三种 binlog 格式","STATEMENT 记录修改语句，ROW 记录受影响行的变更信息，MIXED 平时按语句记录，遇到不适合语句复制的操作时改用行事件。","一次批量调整涉及一万行。语句模式可能只需记录一条更新，行模式要描述大量行变更。用 SELECT @@SESSION.binlog_format; 查看当前会话格式。","ROW 也可能出现建表语句。行模式针对数据修改，不能把结构变更理解成逐行复制。","更新时使用 UUID()，为什么行模式更容易保持结果一致？","它传递源端已经生成的行值，副本无需重新计算随机标识。",false],["日志自动过期的单位与优先级","MySQL 8.0 优先使用 binlog_expire_logs_seconds，旧变量 expire_logs_days 按天且已弃用。两项均未指定时默认保留期为 30 天。","保留七天对应 604800 秒。启动时若两个值都非零，秒值生效并产生警告。运行时若一项非零，另一项不能同时设成非零。","到期不等于立即移除，启动或刷新日志时才可能清理。8.0.29 起还需检查 binlog_expire_logs_auto_purge。","每十天才做一次全备，日志保留七天有何风险？","较早的增量事件可能先过期，最近一次全备无法连续回放至故障前。",false],["错误日志定位启动故障","错误日志记录服务器启动、运行、关闭期间的诊断事件。排查时按时间、严重程度、组件和错误编号追踪，先找引发后续报错的首条异常。","重启后连接失败。先核对重启时间，检查服务端记录。若先出现数据目录无法访问，随后才出现启动中止，应先核查目录与挂载状态。","日志可能输出到标准错误流或配置的日志服务。没找到预想的文件不代表没有诊断记录。","为什么不能只看末尾的启动失败提示？","最后一条往往只说明程序退出，较早的记录才能解释失败发生在哪个组件。",true],["通用查询日志与执行结果","通用查询日志可记录客户端连接、断开以及服务器收到的语句。它按接收顺序提供排查线索，不以事务最终提交为前提。","应用报告请求超时，可先查看 SELECT @@GLOBAL.general_log, @@GLOBAL.log_output; 确认是否启用及输出去向，再按时间与连接标识核对。","完整语句可能包含敏感业务数据，长期开启还增加写入开销。仅在授权范围内短时诊断。","日志里先出现甲更新、后出现乙更新，能断言甲先提交吗？","不能。甲可能等待锁或最终回滚，接收顺序不足以证明提交顺序。",true],["慢查询的联合筛选条件","慢查询日志通常要求执行时间超过 long_query_time，检查行数达到 min_examined_row_limit。还要确认 slow_query_log 已开启，输出目标可用。","设阈值为 1 秒和 1000 行。查询耗时 2 秒、检查 800 行，按常规条件不会入选。若检查 8000 行，即使只返回一行也可能入选。","Rows_examined 是检查行数，Rows_sent 是发送行数。启用未使用索引查询记录后还会有额外入选路径。","聚合查询只返回一行，为何仍可能很慢？","汇总前可能扫描大量记录，应结合执行计划与实际检查行数分析。",true]]],["故障恢复",[["按故障类型选恢复手段","事务失败通常回滚该事务。服务器突然断电属于系统故障，重启时由存储引擎执行崩溃恢复。介质损坏则需要可用备份及后续变更记录。","同一订单出现三种事故。死锁牺牲事务可以重试，磁盘损坏需在健康介质还原，误改价格且已经提交则在隔离副本还原正确旧值。","逻辑错误也会被复制到副本。单靠主从切换通常找不回已经同步的旧数据。","已提交的误改为何不能靠重启撤销？","重启恢复要维护已提交结果的持久性，无法识别业务人员本意。",true],["重做、撤销与恢复目标","InnoDB 的 redo 支持恢复尚未落入数据页的修改，undo 保存撤销所需的信息。崩溃恢复可先重放必要修改，再回滚未提交事务。","事务甲已提交但数据页未刷盘，事务乙尚未提交。断电后若持久化日志完好，恢复要保留甲并撤销乙。检查点有助于缩小重做范围。","RPO 衡量可接受的数据丢失跨度，RTO 衡量可接受的恢复耗时。仅增加备份次数不保证还原更快。","允许损失五分钟数据且半小时恢复，如何验收？","验证可恢复到故障前五分钟以内，并实测服务在三十分钟内恢复。",true]]],["备份还原",[["逻辑备份和隔离还原演练","逻辑备份保存重建对象与数据所需的定义和记录。对 InnoDB 可用一致性快照导出，期间应避免并发结构变更。","在练习环境导出测试库，使用全新文件名。\nmysqldump --single-transaction --skip-add-drop-table demo > demo_lab.sql\n检查内容后，在独立空测试库通过导入向导还原，核对表结构、订单数与合计金额。","快照不能保证非事务表一致。若依赖存储过程或事件，还要单独核对导出范围。","导出文件大小正常就算成功吗？","还要实际还原，验证约束、关键查询与业务汇总，并记录耗时。",true],["按时间点恢复到误操作之前","先还原一致性全备，再从备份对应的 binlog 坐标开始，按文件序号顺次回放至目标事务之前。全程先在隔离环境操作。","全备来自文件 000012 的位置 820。误操作发生于 000014，目标事务起点为 1560。需覆盖首文件剩余部分、完整的 000013 和末文件 1560 之前的完整事务。","时间戳适合缩小范围。同秒可能有多笔提交，应核对事务边界，避免截断或重复执行。","误操作之后还有正常订单，直接整体切回旧时点有什么问题？","后续有效订单也会消失。应先比对新旧副本，制定保留正常变更的修复方案。",true]]]]
@@ -3083,27 +3114,113 @@ function splitNodeTitle(text){
 }
 function graphLayout(g){
  const pos=new Map(),w=920,h=692
+ const offsets=[[-70,0],[107,-92],[-126,-109],[67,105],[-129,80],[130,-8]]
+ const estW=label=>Math.max(...splitNodeTitle(label).map(s=>[...s].reduce((t,ch)=>t+(ch.charCodeAt(0)>127?16.5:9.5),0)))
+ const labelBox=(n,p)=>{
+  const lines=splitNodeTitle(n.label),lw=estW(n.label),lh=lines.length===1?22:48
+  return {l:p.x+p.r+6,r:p.x+p.r+12+lw,t:p.y-lh/2,b:p.y+lh/2}
+ }
+ const labelsOk=()=>{
+  const boxes=g.nodes.map(n=>labelBox(n,pos.get(n.id)))
+  if(boxes.some(b=>b.r>w-8))return false
+  for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
+   const a=boxes[i],b=boxes[j]
+   if(a.r>b.l&&b.r>a.l&&a.b>b.t&&b.b>a.t)return false
+  }
+  return true
+ }
  // Distribute each chapter around a hub, reserving separate lanes for labels.
- g.groups.forEach((group,i)=>{
+ const groups=g.groups.map((group,i)=>{
   const members=g.nodes.filter(n=>n.group===group.id)
   const degree=n=>g.edges.filter(e=>e.from===n.id||e.to===n.id).length
   members.sort((a,b)=>degree(b)-degree(a))
   const cx=164+460*(i%2),cy=164+315*Math.floor(i/2)
-  const offsets=[[-70,0],[107,-92],[-126,-109],[67,105],[-129,80],[130,-8]]
   members.forEach((n,j)=>{
    const [dx,dy]=offsets[j]
    pos.set(n.id,{x:cx+dx,y:cy+dy+(i%2?12:0),r:j?12:16,group:i})
   })
+  return members.map(n=>n.id)
  })
- return {pos,w,h}
+ const better=(a,b)=>a[0]!==b[0]?a[0]<b[0]:a[1]!==b[1]?a[1]<b[1]:a[2]<b[2]-1e-6
+ let best=atlasSpanningTree(g,pos),improved=true
+ while(improved){
+  improved=false
+  for(const mids of groups){
+   for(let a=0;a<mids.length;a++)for(let b=a+1;b<mids.length;b++){
+    const u=mids[a],v=mids[b],pu=pos.get(u),pv=pos.get(v)
+    pos.set(u,pv);pos.set(v,pu)
+    if(labelsOk()){
+     const cand=atlasSpanningTree(g,pos)
+     if(better(cand.score,best.score)){best=cand;improved=true;continue}
+    }
+    pos.set(u,pu);pos.set(v,pv)
+   }
+  }
+ }
+ return {pos,w,h,overview:best.set}
+}
+function atlasSegCross(a,b,c,d){
+ if(a===c||a===d||b===c||b===d)return false
+ const ccw=(p,q,r)=>(r.y-p.y)*(q.x-p.x)>(q.y-p.y)*(r.x-p.x)
+ return ccw(a,c,d)!==ccw(b,c,d)&&ccw(a,b,c)!==ccw(a,b,d)
+}
+function atlasSpanningTree(g,pos){
+ const edges=g.edges,parent=new Map(g.nodes.map(n=>[n.id,n.id]))
+ const find=x=>{while(parent.get(x)!==x){parent.set(x,parent.get(parent.get(x)));x=parent.get(x)}return x}
+ const len=e=>{const a=pos.get(e.from),b=pos.get(e.to);return Math.hypot(a.x-b.x,a.y-b.y)}
+ const crossGrp=e=>pos.get(e.from).group!==pos.get(e.to).group?1:0
+ const tree=[]
+ for(const e of [...edges].sort((a,b)=>crossGrp(a)-crossGrp(b)||len(a)-len(b))){
+  const ra=find(e.from),rb=find(e.to)
+  if(ra!==rb){parent.set(ra,rb);tree.push(e)}
+ }
+ const metric=list=>{
+  let cr=0,cg=0,tl=0
+  for(let i=0;i<list.length;i++){
+   const e=list[i],a=pos.get(e.from),b=pos.get(e.to)
+   cg+=crossGrp(e);tl+=len(e)
+   for(let j=i+1;j<list.length;j++){
+    const o=list[j]
+    if(atlasSegCross(a,b,pos.get(o.from),pos.get(o.to)))cr++
+   }
+  }
+  return [cr,cg,tl]
+ }
+ const better=(a,b)=>a[0]!==b[0]?a[0]<b[0]:a[1]!==b[1]?a[1]<b[1]:a[2]<b[2]-1e-6
+ let treeSet=new Set(tree),cur=metric(tree),improved=true
+ while(improved){
+  improved=false
+  for(const non of edges){
+   if(treeSet.has(non))continue
+   const adj=new Map(g.nodes.map(n=>[n.id,[]]))
+   for(const e of tree){adj.get(e.from).push([e.to,e]);adj.get(e.to).push([e.from,e])}
+   const q=[[non.from,[]]],seen=new Set([non.from])
+   let path=null
+   while(q.length){
+    const [u,p]=q.shift()
+    if(u===non.to){path=p;break}
+    for(const [v,e] of adj.get(u))if(!seen.has(v)){seen.add(v);q.push([v,[...p,e]])}
+   }
+   if(!path)continue
+   for(const rem of path){
+    const cand=tree.filter(e=>e!==rem).concat(non),m=metric(cand)
+    if(better(m,cur)){
+     tree.length=0;tree.push(...cand);treeSet=new Set(tree);cur=m;improved=true;break
+    }
+   }
+   if(improved)break
+  }
+ }
+ return {set:treeSet,score:cur}
 }
 function edgePath(a,b){
- const dx=b.x-a.x,dy=b.y-a.y
- return `M${a.x} ${a.y} Q${(a.x+b.x)/2-dy*.14} ${(a.y+b.y)/2+dx*.14} ${b.x} ${b.y}`
+ const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)
+ const bend=dist>350?-.13:dy<0&&dist<150?-.23:.14
+ return `M${a.x} ${a.y} Q${(a.x+b.x)/2-dy*bend} ${(a.y+b.y)/2+dx*bend} ${b.x} ${b.y}`
 }
 function atlasQuiz(x){
  if(!x)return ''
- return '<details class="atlasQuiz"><summary>随堂自测 · '+esc(x.type)+'</summary>'+rich(x.prompt)+
+ return '<details class="atlasQuiz"><summary>随堂自测 · '+esc(x.type)+'</summary>'+rich(x.prompt)+(x.code?codeBlock(x.code):'')+
  (x.options||[]).map((v,i)=>'<div>'+String.fromCharCode(65+i)+' · '+esc(v)+'</div>').join('')+
  '<details><summary>查看答案与思路</summary>'+rich(x.answer)+list(x.steps,'ol')+'</details>'+
  link(here('q/'+x.id+'/topic'),'进入练习并记录结果 →','btn')+'</details>'
@@ -3115,7 +3232,6 @@ function atlasLinks(tid){
   return link(here('topic/'+other),esc(c.topics.find(t=>t.id===other).title)+' · '+esc(e.label),'kgRelBtn')
  }).join('')+'</details>'
 }
-
 
 function graphDetailHtml(tid,pick){
  if(!tid){
@@ -3150,17 +3266,26 @@ function graphDetailHtml(tid,pick){
 function graphView(){
  const g=c.graph
  if(!g)return crumbs()+note('本科目暂未配置知识图谱。')
- const {pos,w,h}=graphLayout(g)
+ const {pos,w,h,overview}=graphLayout(g)
  const selected=pos.has(arg)?arg:null
  kg={selected,filter:'all',query:'',pos,base:{x:0,y:0,w,h},vb:{x:0,y:0,w,h},zoom:1}
- const paths=g.edges.map(e=>`<path class="kgEdge rel-${e.rel}" data-from="${esc(e.from)}" data-to="${esc(e.to)}" d="${edgePath(pos.get(e.from),pos.get(e.to))}"/>`).join('')
+ kg.overview=overview||atlasSpanningTree(g,pos).set
+ const name=key=>g.nodes.find(n=>n.id===key).label
+ const paths=g.edges.map((e,i)=>{
+  const d=edgePath(pos.get(e.from),pos.get(e.to))
+  return `<g class="atlasCable" data-route="${i}" role="button" tabindex="0" aria-label="${esc(name(e.from)+' → '+name(e.to)+'，'+e.label)}">
+   <path class="atlasHit" d="${d}"/><path class="kgEdge rel-${e.rel}" data-from="${esc(e.from)}" data-to="${esc(e.to)}" d="${d}"/></g>`
+ }).join('')
+ const glyphs=['M-7 -5L0 -9L7 -5V5L0 9L-7 5Z M-7 -5L0 0L7 -5M0 0V9','M-8 -6H8V6H-8Z M-4 -2V2M0 -2V2M4 -2V2','M-8 0H8M-4 -4V4M4 -5H8M4 5H8','M-9 4H-5V-5H3V4H9']
  const nodes=g.nodes.map(n=>{
   const {x,y,r,group}=pos.get(n.id),t=c.topics.find(t=>t.id===n.id),m=topicMastery(n.id)
   const lines=splitNodeTitle(n.label)
   return `<g transform="translate(${x} ${y})" class="kgNode atlas${group}" data-node="${esc(n.id)}" data-group="${group}" data-level="${topicLevel(t)}" data-state="${m.state}" tabindex="0" role="button" aria-label="${esc(t.title+'，'+m.label)}">
-   <rect x="-19" y="-29" width="202" height="58" fill="transparent"/>
-   <circle class="orbit" r="${r+6}"/><circle r="${r}"/>
-   ${lines.map((line,i)=>`<text x="${r+5}" y="${(lines.length===1?5:-7)+i*25}">${esc(line)}</text>`).join('')}</g>`
+   <rect class="atlasTarget" x="-25" y="-29" width="207" height="58" rx="14"/>
+   <circle class="orbit" r="${r+6}"/><circle class="atlasCore" r="${r}"/>
+   <path class="atlasPins" d="M-5 -22V-18M5 -22V-18M-5 18V22M5 18V22M-22 -5H-18M-22 5H-18"/>
+   <path class="atlasGlyph" d="${glyphs[group]}" transform="scale(${r/16})"/>
+   ${lines.map((line,i)=>`<text x="${r+9}" y="${(lines.length===1?5:-7)+i*25}">${esc(line)}</text>`).join('')}</g>`
  }).join('')
  const groups=g.groups.map((gr,i)=>`<button class="atlas${i}" type="button" data-cluster="${i}" aria-pressed="false"><i></i>${esc(gr.label)}</button>`).join('')
  return crumbs('知识图谱')+subjectTabs('graph')+
@@ -3168,6 +3293,7 @@ function graphView(){
  <input id="atlasFind" type="search" placeholder="搜索知识点或题干" aria-label="搜索知识点或题干">
  ${[['all','全部'],['must','必考'],['key','重点'],['wrong','有错题']].map(([v,l])=>btn('kg-filter',l,'kgChip',v)).join('')}
  <button id="atlasDraw" class="btn">抽一道题</button></div>
+ <div class="atlasBar"><b>${esc(id.toUpperCase())} / ${String(g.nodes.length).padStart(2,'0')}</b><span id="atlasHint">点击节点学习 · 点击连线查看关系</span><button id="atlasAll" type="button" aria-pressed="false">全部连线</button></div>
  <div id="atlasResults" aria-live="polite"></div>
  <div class="atlasBody"><div class="atlasMap" id="kgWrap">
  <div class="atlasScroll"><svg id="kgSvg" class="kgSvg" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(c.title)}知识点关系图">${paths}${nodes}</svg></div>
@@ -3183,11 +3309,48 @@ function atlasVisible(t){
 function atlasSearch(){
  const results=$('#atlasResults')
  const matches=c.topics.filter(atlasVisible)
+ const ids=new Set(matches.map(t=>t.id))
+ $('#atlasAll').setAttribute('aria-pressed',String(!!kg.allLines&&!kg.selected))
+ main.querySelectorAll('.atlasCable').forEach(el=>{
+  const e=c.graph.edges[Number(el.dataset.route)]
+  const visible=kg.selected?e.from===kg.selected||e.to===kg.selected:
+   (kg.allLines||kg.overview.has(e))&&ids.has(e.from)&&ids.has(e.to)
+  el.classList.toggle('is-hidden',!visible)
+ })
  results.innerHTML=kg.query||kg.filter!=='all'?matches.length?matches.map(t=>btn('kg-select',esc(t.title),'btn',t.id)).join(''):'没有匹配的知识点，请更换关键词或筛选条件。':''
  $('#atlasDraw').disabled=!c.examples.some(x=>matches.some(t=>t.id===x.topicId))
  document.querySelectorAll('[data-cluster]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cluster===kg.filter)))
 }
 function atlasBind(svg){
+ applyGraphViewBox()
+ $('#atlasAll').addEventListener('click',()=>{
+  kg.allLines=kg.selected?true:!kg.allLines
+  kg.selected=null
+  applyGraphHighlight()
+ })
+ main.querySelector('[data-action="kg-reset"]').addEventListener('click',()=>{kg.allLines=false})
+ const follow=e=>{
+  const cable=e.target.closest('.atlasCable')
+  if(!cable||svg.dataset.dragged==='1'||(e.type==='keydown'&&!['Enter',' '].includes(e.key)))return
+  e.preventDefault()
+  e.stopImmediatePropagation()
+  const edge=c.graph.edges[Number(cable.dataset.route)]
+  kg.selected=edge.to
+  applyGraphHighlight()
+  cable.classList.add('tracing')
+  const nodeButton=key=>btn('kg-select',esc(c.graph.nodes.find(n=>n.id===key).label),'plain',key)
+  $('#kgDetail').insertAdjacentHTML('afterbegin',`<div class="atlasRoute"><b>${esc(REL_LABEL[edge.rel])}</b><div>${nodeButton(edge.from)} → ${nodeButton(edge.to)}</div>${esc(edge.label)}</div>`)
+  $('#kgDetail').scrollTop=0
+ }
+ svg.addEventListener('click',follow)
+ svg.addEventListener('keydown',follow)
+ $('#kgDetail').addEventListener('click',e=>{
+  if(!e.target.closest('.atlasClose'))return
+  const node=svg.querySelector('.is-selected')
+  kg.selected=null
+  applyGraphHighlight()
+  node?.focus()
+ })
  const field=$('#atlasFind')
  field.addEventListener('input',()=>{
   kg.query=field.value.trim().toLowerCase()
@@ -3261,7 +3424,10 @@ function applyGraphHighlight(pick){
  const panel=$('#kgDetail')
  atlasSearch()
  panel.hidden=!sel
- panel.innerHTML=sel?graphDetailHtml(sel,pick):''
+ svg.querySelector('.tracing')?.classList.remove('tracing')
+ $('#atlasHint').textContent=sel?c.graph.nodes.find(n=>n.id===sel).label+' · '+(neighbors.size-1)+' 个相邻节点':'点击节点学习 · 点击连线查看关系'
+ panel.innerHTML=sel?'<button class="atlasClose" type="button">收起详情 ×</button>'+graphDetailHtml(sel,pick):''
+ panel.scrollTop=0
  if(sel&&kg.zoom>1)atlasCenter(sel)
  if(sel){
   const node=svg.querySelector('.is-selected')
