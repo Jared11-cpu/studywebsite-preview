@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-/TU0phZnbx+pMUJAjUpwcKoJcNOTI9eL/JgYbNpmlqU='; style-src 'sha256-lJE6HXC/hDp53inbBH0PxnB1uH4mGPooAL6C9iPmME0='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-KaTCi6cbB+b0pNXsQWt6FlnNjwWg5U4yWAdbhYWyb5s='; style-src 'sha256-ZBb3coO1PTzGEIepFC00XL1JiHVHwfE4IdD2BgmF6TE='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>期末复习站</title>
 <style>/* ============================================================================
@@ -1366,7 +1366,7 @@ body:after{
  radial-gradient(ellipse 94% 95% at 99% 128%,transparent 65%,var(--reflection) 99.6%,transparent 100%),
  linear-gradient(139deg,transparent 55%,var(--reflection) 55.15%,transparent 78%)
 }
-body:not(.is-home):before,body:not(.is-home):after{opacity:.32}
+
 header,.strip,.sheet .reader,.is-home .shelf .homeSearch #findTopic,.shelf #hits,.is-home .shelf .book,dialog.answerTray{
  background:var(--frost-strong);border:1px solid var(--edge);
  box-shadow:0 12px 36px var(--shade),inset 0 1px 1px var(--inner),inset 0 -1px 2px var(--inner);
@@ -1469,6 +1469,392 @@ h1,h2,h3,.logo{font-family:var(--font-display)}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){
  body:before,body:after{display:none}
  header,.strip,.sheet .reader,.is-home .shelf .homeSearch #findTopic,.shelf #hits,.is-home .shelf .book,dialog.answerTray{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line-strong)}
+}
+
+/* Shared optical and typographic scale for the study workspace. */
+:root{
+ --frost-filter:blur(23px) saturate(135%);
+ --rim-shadow:0 10px 32px var(--shade),inset 0 1px 1px var(--inner),inset 0 -1px 1px var(--inner);
+ --reading-veil:color-mix(in srgb,var(--surface) 82%,transparent);
+ --deep-blue:#004c9c;
+ --frost-track:color-mix(in srgb,var(--accent) 9%,var(--frost-strong));
+ --field-shadow:0 2px 8px var(--shade);
+}
+:root[data-scheme=dark]{--deep-blue:#a1ceff;--frost-track:color-mix(in srgb,var(--accent) 13%,var(--frost-strong))}
+body:not(.is-home):before,body:not(.is-home):after{opacity:1}
+body:not(.is-home) main{padding-top:clamp(16px,2.2vw,30px);padding-bottom:calc(66px + env(safe-area-inset-bottom));color:var(--water-ink)}
+body:not(.is-home) main>h1{font-size:clamp(27px,3.05vw,38px);line-height:1.25;font-weight:650;letter-spacing:-.032em;text-wrap:balance;margin:8px 0 20px;color:var(--water-ink)}
+main>nav[aria-label="当前位置"]{font-size:14px;font-weight:500;color:var(--water-text);gap:0 10px;margin:0 0 4px;line-height:1.48}
+main>nav[aria-label="当前位置"] a,main[data-page=catalog]>.basisInfo summary{color:var(--deep-blue)}
+main>nav[aria-label="当前位置"] span{opacity:.6}
+main>nav[aria-label="当前位置"] a:hover{text-decoration:underline;text-underline-offset:4px}
+body:not(.is-home) main :is(h2,h3){letter-spacing:-.018em;text-wrap:pretty}
+body:not(.is-home) main>.small,main>.keyMeta .small,main>.basisInfo,main>.note{color:var(--water-text)}
+body:not(.is-home) main .panel,body:not(.is-home) main .sheet{
+ border:1px solid var(--edge);border-radius:22px;box-shadow:var(--rim-shadow);color:var(--ink)}
+body:not(.is-home) main .panel{background:var(--frost-strong)}
+body:not(.is-home) main .sheet{background:var(--surface)}
+body:not(.is-home) .panel>.small,.panel .paperLink .small{color:var(--water-text)}
+body:not(.is-home) main .panel>h2{font-size:19px;line-height:1.38;font-weight:600;color:var(--water-ink)}
+body:not(.is-home) main .btn:not(.primary,.topicExGo):not(:disabled){border-color:var(--edge);background:var(--frost-strong);box-shadow:var(--field-shadow);color:var(--deep-blue)}
+body:not(.is-home) main .btn:not(.primary,.topicExGo):hover:not(:disabled){background:var(--surface)}
+body:not(.is-home) :is(.btn,.plain,summary){touch-action:manipulation}
+body:not(.is-home) .btn{min-height:44px;font-weight:550;font-size:15px}
+body:not(.is-home) .btn.primary,dialog .btn.primary{box-shadow:0 4px 12px var(--accent-border),inset 0 1px 1px var(--inner);color:var(--on-blue)}
+body:not(.is-home) .btn.primary:hover{background:var(--accent-active)}
+body:not(.is-home) .sheet .text{overflow-wrap:anywhere}
+body:not(.is-home) .sheet .source{line-height:1.7}
+:where(button,a,summary,input,textarea,select):focus-visible{outline:3px solid var(--accent-link);outline-offset:3px}
+body:not(.is-home) :is(button,a,summary,input,textarea,select,[tabindex]){scroll-margin-block-start:112px;scroll-margin-bottom:28px}
+body:not(.is-home) .sheet:focus{outline-offset:2px}
+.fileMenu>div,dialog:not(.answerTray),body:not(.is-home) .strip,body:not(.is-home) main .reader{
+ background:var(--frost-strong);border:1px solid var(--edge);box-shadow:var(--rim-shadow);
+ -webkit-backdrop-filter:var(--frost-filter);backdrop-filter:var(--frost-filter);color:var(--water-ink)}
+.fileMenu>div{width:154px;padding:8px;background:var(--reading-veil);border-radius:18px}
+.fileMenu button{min-height:44px;border-radius:12px;font-weight:500}
+.fileMenu summary,.navAct,.topNav a.active{color:var(--deep-blue)}
+dialog:not(.answerTray){border-radius:26px;padding:clamp(20px,3vw,32px);max-height:90dvh;color:var(--ink);background:color-mix(in srgb,var(--surface) 85%,transparent)}
+dialog::backdrop{background:color-mix(in srgb,var(--mist) 15%,rgba(6,21,52,.38));backdrop-filter:blur(5px)}
+dialog :is(.modalClose,.btn,.plain){min-height:44px}
+dialog .modalClose{width:44px;flex:none;border-radius:50%;background:var(--surface)}
+dialog #dialogTitle{font:650 24px/1.35 var(--font-display);letter-spacing:-.025em}
+dialog .fieldGroup input{min-height:48px;background:var(--surface);border-color:var(--line-strong);font-size:16px;border-radius:14px}
+dialog .modalSub,dialog .small{font-size:14px;line-height:1.6;color:var(--water-text)}
+dialog.modalDialog li{padding:10px 0;line-height:1.65;font-variant-numeric:tabular-nums}
+dialog.modalDialog li+li{border-top:1px solid var(--line)}
+body:not(.is-home) .sourcesBox{margin-top:14px}
+.sourcesHead{margin:0 0 20px}
+.sourcesHead .small{font-size:15px;color:var(--water-text)}
+body:not(.is-home) .sourceCard{padding:22px;border:1px solid var(--edge);background:var(--frost);box-shadow:var(--rim-shadow);gap:18px}
+body:not(.is-home) .sourceCard.current{border-color:var(--accent-link)}
+.sourceHead{display:grid;gap:10px}
+.sourceHead h3{font-size:21px;line-height:1.4;letter-spacing:-.02em;color:var(--water-ink);font-weight:600;margin-bottom:8px}
+.sourceHead .small{color:var(--water-text);font-size:14px}
+.sourceHead .minor{display:flex;align-items:center;min-height:44px;justify-content:center;border-radius:14px;background:var(--frost-strong);border:1px solid var(--edge);color:var(--deep-blue);font-size:15px}
+body:not(.is-home) .sourceItem{border:0;border-radius:0;background:none;padding:16px 0;gap:9px}
+.sourceList{background:var(--reading-veil);border:1px solid var(--edge);border-radius:16px;padding:0 15px;gap:0}
+.sourceItem+.sourceItem{border-top:1px solid var(--line)}
+.sourceItem .small{font-size:14px;line-height:1.64;color:var(--ink-secondary)}
+.sourceRow b{font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+.sourceStatus{font-size:13px;line-height:1.55;align-self:start}
+.sourceRow .tag{color:var(--deep-blue);background:var(--accent-soft)}
+@media(max-width:960px){
+ .sourcesBox .sourceGrid{grid-template-columns:1fr}
+ .sourceHead{grid-template-columns:1fr auto;align-items:center}
+ .sourceHead .minor{padding:0 12px}
+}
+@media(max-width:600px){
+ body:not(.is-home) main{padding-top:10px}
+ main>nav[aria-label="当前位置"]{font-size:13px;gap:0 6px}
+ body:not(.is-home) main>h1{margin:6px 0 16px;font-size:26px}
+ body:not(.is-home) .sourceCard{padding:16px;gap:14px}
+ .sourceHead h3{font-size:18px}
+ .sourceHead .small{font-size:13px}
+ .sourceHead .minor{padding:0 8px;font-size:14px}
+ .sourcesHead .small{font-size:14px}
+ body:not(.is-home) main :is(.sheet,.panel){border-radius:19px}
+}
+@media(max-width:360px){
+ .sourceHead{grid-template-columns:1fr}
+ body:not(.is-home) main>h1{font-size:24px}
+ body:not(.is-home) .btn{font-size:14px}
+}
+
+/* Navigation floats over the shared sky. Study content stays opaque. */
+main:is([data-page=catalog],[data-page=lesson]){
+ --reading-lip:inset 0 1px 1px var(--inner),0 8px 26px var(--shade);
+ --reading-blue:color-mix(in srgb,var(--accent-link) 80%,var(--water-ink));
+ --reading-band:linear-gradient(112deg,var(--frost-strong),var(--frost));
+ font-variant-numeric:tabular-nums
+}
+main[data-page=catalog] :is(.search,.tabs,.compactFilters,.chapterGroup,.chapters:not(:empty),#results>.chips),
+main[data-page=lesson] :is(.studyPlan section,.sheet .reader,.sheet .lessonNav){
+ border:1px solid var(--edge);
+ background:var(--reading-band);
+ color:var(--water-ink);
+ box-shadow:var(--reading-lip);
+ border-radius:20px
+}
+main[data-page=catalog] :is(.search,.tabs,.compactFilters,.chapters:not(:empty)),
+main[data-page=lesson] .sheet .reader{
+ -webkit-backdrop-filter:blur(23px) saturate(155%);
+ backdrop-filter:blur(23px) saturate(155%)
+}
+main[data-page=catalog] .search{padding:5px 12px 5px 5px;margin-bottom:14px;gap:4px}
+main[data-page=catalog] .search input{border:0;background:var(--frost-strong);border-radius:15px;color:var(--water-ink)}
+main[data-page=catalog] .search input::placeholder{color:var(--water-text)}
+main[data-page=catalog] .search button{padding:0 4px;min-height:44px;color:var(--reading-blue)}
+main[data-page=catalog] .search button:disabled{opacity:1;color:var(--water-text)}
+main[data-page=catalog] .tabs{padding:4px;display:flex;gap:3px;flex-wrap:nowrap;margin-bottom:12px}
+main[data-page=catalog] .tabs a{
+ display:grid;place-items:center;flex:1;padding:8px 4px;min-height:44px;
+ border-radius:16px;color:var(--water-text);font-weight:550
+}
+main[data-page=catalog] .tabs .current,
+main[data-page=catalog] #results .chips .selected,
+main[data-page=lesson] .sheet .reader button[aria-pressed=true]{
+ background:var(--accent);color:var(--on-blue);box-shadow:0 3px 10px var(--accent-border);text-decoration:none
+}
+main[data-page=catalog] .compactFilters{padding:0 16px;margin:0}
+main[data-page=catalog] .compactFilters summary{color:var(--reading-blue);font-weight:600}
+main[data-page=catalog] #results>.chips{padding:10px}
+main[data-page=catalog] .chips a:not(.selected){background:var(--frost-strong);border-color:var(--edge);color:var(--water-ink)}
+main[data-page=catalog] .resultCount{color:var(--water-text);margin:16px 4px;font-size:14px}
+main[data-page=catalog] #results{counter-reset:chapter}
+main[data-page=catalog] .chapterGroup{counter-increment:chapter;padding:0 6px 6px;margin:16px 0}
+main[data-page=catalog] .chapterGroup:not([open]){padding-bottom:0}
+main[data-page=catalog] .chapterGroup summary{
+ display:flex;align-items:center;gap:12px;list-style:none;
+ color:var(--water-ink);padding:15px 14px;line-height:1.45;font-size:17px
+}
+main[data-page=catalog] .chapterGroup summary:before{
+ content:counter(chapter,decimal-leading-zero);font-size:14px;letter-spacing:.04em;color:var(--reading-blue)
+}
+main[data-page=catalog] .chapterGroup summary:after{
+ content:"";width:7px;height:7px;margin-left:auto;flex:none;
+ border:solid var(--reading-blue);border-width:0 2px 2px 0;transform:rotate(-45deg)
+}
+main[data-page=catalog] .chapterGroup[open] summary:after{transform:rotate(45deg)}
+main[data-page=catalog] .chapterGroup .item{background:var(--surface);padding:16px 18px;gap:8px}
+main[data-page=catalog] .chapterGroup .item:first-of-type{border:0;border-radius:15px 15px 0 0}
+main[data-page=catalog] .chapterGroup .item:last-child{border-radius:0 0 15px 15px}
+main[data-page=catalog] .chapterGroup .item:only-of-type{border-radius:15px}
+main[data-page=catalog] .chapterGroup .item:hover{background:var(--accent-soft)}
+main[data-page=catalog] .topicName b{font-weight:550;line-height:1.52}
+main[data-page=catalog] .chapters{counter-reset:chapterIndex}
+main[data-page=catalog] .chapters button{
+ counter-increment:chapterIndex;display:flex;align-items:center;gap:12px;
+ padding:9px 4px;font-size:15px;color:var(--water-ink)
+}
+main[data-page=catalog] .chapters button:before{content:counter(chapterIndex,decimal-leading-zero);color:var(--reading-blue);font-size:13px}
+main[data-page=catalog] .chapters button:hover{color:var(--reading-blue)}
+main[data-page=catalog] .typeRow{border:1px solid var(--edge);background:var(--surface);padding:0 18px 18px;overflow:hidden;border-radius:18px;box-shadow:0 5px 18px var(--shade)}
+main[data-page=catalog] .typeRow .minor{display:block;margin:0 -18px 8px;padding:13px 18px;min-height:44px;background:var(--accent-soft);font-weight:550;font-size:14px;color:var(--accent-link)}
+main[data-page=catalog] .typeRow .excerpt{font-size:16px;line-height:1.68;color:var(--ink-secondary)}
+main[data-page=lesson] .studyPlan section{padding:clamp(18px,2.2vw,26px)}
+main[data-page=lesson] .studyPlan h2{color:var(--water-ink);font-size:21px;margin-bottom:16px}
+main[data-page=lesson] .studyPlan section>div{background:var(--surface);padding:0 14px;min-height:46px}
+main[data-page=lesson] .studyPlan section>div+div{border-top:1px solid var(--line)}
+main[data-page=lesson] .studyPlan section>div:first-of-type{border-radius:14px 14px 0 0}
+main[data-page=lesson] .studyPlan section>div:last-of-type{border-radius:0 0 14px 14px}
+main[data-page=lesson] .studyPlan strong{color:var(--accent-link)}
+main[data-page=lesson] .studyPlan .weight{height:7px}
+main[data-page=lesson] .studyPlan details{margin:8px 0 0;background:var(--frost-strong);border-radius:14px;border:1px solid var(--edge);padding:0 16px}
+main[data-page=lesson] .studyPlan summary{color:var(--reading-blue);padding:16px 0;font-size:16px;line-height:1.5}
+main[data-page=lesson] .studyPlan a{color:var(--water-ink)}
+main[data-page=lesson] .studyPlan a:hover{color:var(--reading-blue)}
+main[data-page=lesson] .sheet .reader{padding:3px;gap:2px;margin-bottom:16px;border-radius:28px;background:var(--frost-strong)}
+main[data-page=lesson] .sheet .reader button{padding:0 16px;border-radius:25px;color:var(--reading-blue);font-weight:550}
+main[data-page=lesson] .sheet .lessonNav{padding:5px;background:var(--accent-soft);border-color:var(--accent-border);box-shadow:none;border-radius:17px}
+main[data-page=lesson] .sheet .lessonNav button{color:var(--accent-link);font-weight:600;border-radius:12px}
+main[data-page=lesson] .sheet .lessonNav button:is(:hover,:focus-visible){background:var(--surface)}
+main[data-page=lesson] .sheet :is(#methodSteps,#pitfalls){font-size:22px;padding-top:22px;border-top:1px solid var(--line)}
+main[data-page=lesson] .sheet li::marker{font-weight:600;color:var(--accent-link)}
+main[data-page=lesson] .sheet li{margin-block:12px}
+main[data-page=lesson] .topicExBody{font-size:17px;line-height:1.8}
+main[data-page=lesson] .sheet .topicExGo{background:var(--accent-soft);border:0;font-weight:600;color:var(--accent-link);padding-inline:16px}
+main[data-page=lesson] #examples .compactExItem{color:var(--water-ink)}
+@media(max-width:600px){
+ main[data-page=catalog] .chapterGroup summary{font-size:16px;padding:13px 10px;gap:9px}
+ main[data-page=catalog] .chapterGroup .item{padding:14px 12px;font-size:15px}
+ main[data-page=catalog] .search input{font-size:14px;padding-inline:11px}
+ main[data-page=lesson] .studyPlan section{padding:15px 12px}
+ main[data-page=lesson] .studyPlan section>div{grid-template-columns:5.1em 4.6em minmax(0,1fr) 3em;font-size:13px;gap:4px;padding:0 9px}
+ main[data-page=lesson] .studyPlan summary{font-size:15px}
+ main[data-page=lesson] .studyPlan h2{font-size:19px;margin-left:4px}
+ main[data-page=lesson] .sheet .reader button{padding:0 12px}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ main[data-page=catalog] :is(.search,.tabs,.compactFilters,.chapterGroup,.chapters:not(:empty),#results>.chips),
+ main[data-page=lesson] :is(.studyPlan section,.sheet .reader,.sheet .lessonNav){
+  background:var(--surface);border-color:var(--line-strong);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none
+ }
+}
+
+/* Glass 3: keep questions opaque; frost the moving controls only. */
+main:is([data-page=q],[data-page=wrong],[data-page=paper]){
+ font-variant-numeric:tabular-nums;
+}
+main:is([data-page=q],[data-page=paper]) .meta{
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;
+ color:var(--ink-secondary);font-size:14px;font-weight:500;
+}
+main:is([data-page=q],[data-page=paper]) .prompt{
+ margin:14px 0 24px;font-size:clamp(17px,1.45vw,20px);line-height:1.77;
+ color:var(--ink);overflow-wrap:anywhere;
+}
+main:is([data-page=q],[data-page=paper]) .prompt .text{font-size:inherit;line-height:inherit}
+main:is([data-page=q],[data-page=paper]) legend{
+ font-size:14px;color:var(--ink-secondary);margin-bottom:2px;
+}
+main:is([data-page=q],[data-page=paper]) .option{
+ min-height:56px;padding:14px clamp(12px,1.5vw,20px);line-height:1.6;
+ border:1px solid var(--line-strong);color:var(--ink);background:var(--surface);
+ border-radius:16px;overflow-wrap:anywhere;gap:9px;grid-template-columns:20px 18px minmax(0,1fr);
+}
+main:is([data-page=q],[data-page=paper]) .option b{color:var(--ink-secondary)}
+@media(hover:hover){
+ main:is([data-page=q],[data-page=paper]) .option:hover{
+  border-color:var(--accent-link);background:var(--surface-hover);
+ }
+}
+main:is([data-page=q],[data-page=paper]) .option:has(:checked){
+ border-color:var(--accent-link);background:var(--accent-soft);
+ box-shadow:inset 0 0 0 1px var(--accent-link);
+}
+main:is([data-page=q],[data-page=paper]) .option:has(:checked) b{color:var(--accent-link)}
+main:is([data-page=q],[data-page=paper]) .option:has(:focus-visible){outline-offset:3px}
+main:is([data-page=q],[data-page=paper]) :is(textarea,#score){font-size:16px;max-width:100%}
+main:is([data-page=q],[data-page=paper]) .feedback{
+ background:var(--surface-alt);border:1px solid var(--line);border-radius:18px;color:var(--ink);
+}
+main:is([data-page=q],[data-page=paper]) .feedback h2{font-size:21px;margin-top:0;color:var(--ink)}
+main:is([data-page=q],[data-page=paper]) .feedback h3{font-size:16px;margin:20px 0 6px;color:var(--accent-link)}
+main:is([data-page=q],[data-page=paper]) .feedback .text{line-height:1.8}
+main:is([data-page=q],[data-page=paper]) .feedback li::marker{font-weight:600;color:var(--accent-link)}
+main:is([data-page=q],[data-page=paper]) #err:not(:empty){color:var(--danger)}
+main:is([data-page=q],[data-page=wrong],[data-page=paper]) :is(.minor,.btn,.plain){
+ min-height:44px;align-content:center;
+}
+main[data-page=wrong] .sheet{counter-reset:missed}
+main[data-page=wrong] .sheet .item{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ counter-increment:missed;gap:12px;padding:18px 0;border:0;
+ border-bottom:1px solid var(--line);border-radius:0;margin:0;
+}
+main[data-page=wrong] .item b::before{
+ content:counter(missed,decimal-leading-zero);color:var(--accent-link);margin-right:10px;
+}
+main[data-page=wrong] .item>.small{color:var(--danger);font-weight:600}
+main[data-page=wrong] .item .excerpt{line-height:1.65;color:var(--ink-secondary);margin-top:5px}
+main[data-page=wrong] .sheet>.minor{display:inline-flex;align-items:center;margin-top:12px}
+main[data-page=paper] .paperStats .statSub{color:var(--water-text)}
+main[data-page=paper] .strip{
+ background:var(--frost-strong);border:1px solid var(--edge);border-radius:18px;
+ color:var(--water-ink);box-shadow:var(--rim-shadow);
+ -webkit-backdrop-filter:blur(23px) saturate(140%);backdrop-filter:blur(23px) saturate(140%);
+ padding:6px clamp(10px,1.5vw,20px);gap:4px 12px;
+}
+main[data-page=paper] #progress{font-size:14px;color:var(--water-text)}
+main[data-page=paper] #time{color:var(--water-ink);font:650 16px/1.4 var(--font-mono);letter-spacing:-.02em}
+main[data-page=paper] .strip .plain{font-weight:600;color:var(--water-ink)}
+main[data-page=paper] #card .grid{
+ grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px;padding:5px;
+}
+main[data-page=paper] #card .grid a{border-radius:12px;font-size:15px;font-weight:600}
+main[data-page=paper] #card .grid [aria-current]{outline-offset:2px;outline-color:var(--accent-link)}
+main[data-page=paper] #card .grid a:focus-visible{outline:3px double var(--ink);outline-offset:1px}
+main[data-page=paper] #card .legend{gap:7px;font-size:13px;color:var(--water-text)}
+main[data-page=paper] #card .legend .ok{border-radius:50%}
+main[data-page=paper] #card .grid a.ok{border-radius:22px}
+main[data-page=paper] #card :is(.legend,.grid) .pending{border:1px dashed var(--warn)}
+main[data-page=paper] #card :is(.legend,.grid) .miss{border-bottom:3px solid var(--danger)}
+main[data-page=paper] .answerTray{
+ background:var(--frost-strong);border:1px solid var(--edge);
+ -webkit-backdrop-filter:blur(23px) saturate(140%);backdrop-filter:blur(23px) saturate(140%);
+}
+main[data-page=paper] .answerTray #card{
+ background:transparent;box-shadow:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+main[data-page=paper] .answerTray>.plain{font-weight:600;color:var(--water-ink)}
+main[data-page=paper] :is(.sheet,.panel)>h2 strong{
+ display:inline-block;font-size:clamp(30px,3vw,42px);line-height:1.15;letter-spacing:-.045em;
+ color:var(--accent-link);font-variant-numeric:tabular-nums;
+}
+main[data-page=paper] .historyList{gap:10px}
+main[data-page=paper] .historyRow{
+ background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;
+}
+main[data-page=paper] .historyRow:is(:hover,.active){border-color:var(--accent-link);background:var(--accent-soft)}
+main[data-page=paper] .historyScore{font-size:17px;font-weight:650}
+main[data-page=paper] .historyMeta{font-size:14px;line-height:1.65;color:var(--ink-secondary)}
+main[data-page=paper] .historyBanner .small{color:var(--warn)}
+@media(max-width:600px){
+ main[data-page=paper] .strip{gap:0 8px;font-size:14px}
+ main[data-page=paper] #time{font-size:14px}
+ main[data-page=paper] #progress{font-size:13px}
+ main[data-page=paper] .strip .plain{padding-inline:4px;font-size:14px}
+ main[data-page=wrong] .sheet .item{grid-template-columns:minmax(0,1fr);gap:4px}
+ main[data-page=wrong] .sheet .item>.small{justify-self:end;font-size:13px}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ main[data-page=paper] :is(.strip,.answerTray){
+  background:var(--surface);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+ }
+}
+
+/* Glass 3 • Optical controls, solid diagrams. No diagram coordinates are changed. */
+main :is(.kgControls .chips,.kgZoom,.cpu-fields,.cpu-controls,.adder-inputs,.adder-actions){
+ background:var(--frost);border:1px solid var(--edge);border-radius:20px;padding:6px;gap:6px;
+ box-shadow:inset 0 1px var(--inner),0 6px 18px var(--shade);
+ backdrop-filter:blur(23px) saturate(140%);-webkit-backdrop-filter:blur(23px) saturate(140%)
+}
+main :is(.cpu-lab,.adder-lab){gap:16px;min-width:0;margin:24px auto}
+main .cpu-lab .cpu-fields{padding:12px;gap:10px}
+main .cpu-lab label{gap:6px;color:var(--water-ink)}
+main :is(.cpu-lab,.adder-lab) small{color:var(--water-text);font-size:15px;line-height:1.6}
+main :is(.cpu-lab,.adder-lab) svg{background:var(--surface);border-radius:20px;border:1px solid var(--line);padding:6px}
+main :is(.cpu-lab,.adder-lab) :is(button,input,select){
+ min-width:0;min-height:46px;line-height:1.25;padding:5px 3px;background:var(--frost-strong);color:var(--water-ink);border:1px solid var(--edge);border-radius:14px
+}
+main :is(.cpu-lab,.adder-lab) :is(select,input){background:var(--surface);color:var(--ink);padding-inline:9px;font-size:16px}
+main :is(.cpu-lab,.adder-lab) button{font-size:15px;font-weight:600}
+main .cpu-lab [data-cpu=play]:enabled,main .adder-lab .adder-actions button:nth-child(2):enabled{background:var(--accent);color:var(--on-blue);border-color:transparent}
+main .adder-lab button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-link);color:var(--accent-link)}
+main :is(.cpu-lab,.adder-lab) button:disabled{background:var(--surface);color:var(--muted);border:1px dashed var(--line-strong)}
+main :is(.adder-lab,.cpu-lab) :is(.cpu-detail,.adder-detail){padding:16px 18px;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.7;border-radius:16px;border-inline-start:3px solid var(--accent-link)}
+main :is(.adder-lab,.cpu-lab) :is(.cpu-detail,.adder-detail) strong{color:var(--accent-link);font-size:16px}
+main .kgControls .chips{margin:0}
+main .kgControls :is(.kgChip,.kgBtn){min-height:44px;font-size:14px;padding:6px 12px;justify-content:center;border-radius:14px;border-color:transparent;color:var(--water-ink);background:none}
+main .kgControls .kgChip.selected{background:var(--surface);color:var(--accent-link);font-weight:650;box-shadow:0 1px 5px var(--shade)}
+main #kgZoomLabel{color:var(--water-text);font-variant-numeric:tabular-nums}
+main .kgLegend{color:var(--water-ink);background:var(--frost-strong);border-color:var(--edge);font-size:14px;line-height:1.55}
+main .kgCanvasWrap{border:1px solid var(--edge);box-shadow:0 6px 18px var(--shade)}
+#kgSvg{background:var(--canvas)}
+#kgSvg .kgBgDot{fill:var(--line-strong)}
+#kgSvg .kgColBg{fill:var(--accent-soft);fill-opacity:.52;stroke:var(--line)}
+#kgSvg .kgColHead,#kgSvg .kgCard{fill:var(--surface);stroke:var(--line-strong)}
+#kgSvg :is(.kgColTitle,.kgNodeTitle){fill:var(--ink);font-size:13px}
+#kgSvg .kgNode.is-neighbor .kgCard{stroke:var(--accent-link)}
+#kgSvg .kgNode:is(.is-selected,:hover,:focus-visible) .kgCard{stroke:var(--accent-link);fill:var(--steps-bg);stroke-width:2.6}
+#kgSvg .kgNode:focus-visible{opacity:1}
+#kgSvg .kgNode.lv-must .kgPill{fill:var(--danger-soft)}
+#kgSvg .kgNode.lv-key .kgPill{fill:var(--warn-soft)}
+#kgSvg .kgNode.lv-base .kgPill{fill:var(--surface-hover)}
+#kgSvg .kgNode.lv-must .kgPillTxt,#kgSvg .kgNode.st-wrong .kgStateTxt{fill:var(--danger)}
+#kgSvg .kgNode.lv-key .kgPillTxt{fill:var(--warn)}
+#kgSvg .kgNode.lv-base .kgPillTxt,#kgSvg .kgNode.st-todo .kgStateTxt{fill:var(--ink-secondary)}
+#kgSvg .kgNode.st-done .kgStateTxt{fill:var(--ok)}
+#kgSvg :is(.kgStateTxt,.kgPillTxt){font-size:11px}
+#kgDetail .kgDesc{font-size:15px;line-height:1.75;color:var(--water-ink)}
+#kgDetail .kgRelBtn{min-height:44px;padding:10px 12px}
+#kgDetail .kgRelBtn b{font-size:14px}
+#kgDetail .kgStat{background:var(--surface);border-color:var(--edge)}
+@media(max-width:600px){
+ main .kgControls .chips{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .kgZoom{width:100%;justify-content:space-between}
+ main .kgControls :is(.kgChip,.kgBtn),main #kgZoomLabel{padding-inline:4px;font-size:13px}
+ main .cpu-lab .cpu-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cpu-fields label:first-child{grid-column:1/-1}
+ main :is(.adder-lab,.cpu-lab) button{font-size:14px}
+ main .kgLegend .kgSep{display:none}
+}
+@media(max-width:370px){
+ main :is(.adder-lab,.cpu-lab) :is(.adder-actions,.cpu-controls){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ main :is(.kgControls .chips,.kgZoom,.cpu-fields,.cpu-controls,.adder-inputs,.adder-actions,.kgLegend){background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line-strong)}
+}
+
+body:not(.is-home) main[data-page=wrong] .sheet:has(.emptyReview){
+ background:var(--frost);backdrop-filter:var(--frost-filter);-webkit-backdrop-filter:var(--frost-filter);
+ padding:clamp(24px,5vw,56px);text-align:center;color:var(--water-ink)
+}
+.emptyReview h2{margin:0 0 8px;font-size:22px}
+.emptyReview p{margin:0 auto 12px;max-width:28em;color:var(--water-text);line-height:1.65}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ body,body:not(.is-home) main{--frost:var(--surface);--frost-strong:var(--surface);--frost-filter:none;--edge:var(--line-strong);--rim-shadow:none}
+ body:not(.is-home) :is(.panel,.sourceCard,dialog,.sheet:has(.emptyReview)){background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 </style>
 </head>
@@ -2028,13 +2414,13 @@ function sourceCard(k,d,highlight=false){
 }
 function sourcesSection(order=['co','asm','db'],focusId=''){
  const listIds=order.filter(k=>courses[k])
- return '<section class="sourcesBox" id="sources" tabindex="-1"><div class="sourcesHead"><div><h2>参考源文档汇总</h2><p class="small">按科目公开本站整理所依据的真实参考资料范围与核对状态，帮助同学清楚了解每科考点来源。</p></div></div><div class="sourceGrid">'+
+ return '<section class="sourcesBox" id="sources" tabindex="-1"><div class="sourcesHead"><p class="small">按科目查看资料来源、覆盖范围和核对状态。</p></div><div class="sourceGrid">'+
   listIds.map(k=>sourceCard(k,courses[k],k===focusId)).join('')+'</div></section>'
 }
 function sourcesPage(){
  const order=c?[c.id,...['co','asm','db'].filter(k=>k!==c.id)]:['co','asm','db']
- return (c?crumbs('参考源文档'):'<nav aria-label="当前位置">'+link('','全部科目')+'<span>/</span>参考源文档汇总</nav>')+
-  '<h1>'+(c?esc(c.title)+' · ':'')+'参考源文档汇总</h1>'+
+ return (c?crumbs('参考源文档'):'<nav aria-label="当前位置">'+link('','全部科目')+'<span>/</span>参考资料</nav>')+
+  '<h1>'+(c?esc(c.title)+' · ':'')+'参考资料</h1>'+
   sourcesSection(order,c?.id||'')+
   '<div class="actions bottom">'+(c?link(c.id,'返回'+esc(c.title)+'目录','btn'):link('','返回全部科目','btn'))+'</div>'
 }
@@ -2113,7 +2499,7 @@ function refreshReader(){
  }
 }
 function setupUI(){
- const kind=$('.lessonNav')?'lesson':$('#keyword')?'catalog':mode||'home'
+ const kind=$('#sources')?'sources':$('.lessonNav')?'lesson':$('#keyword')?'catalog':mode||'home'
  main.dataset.page=kind
  if(returnSearch&&$('#findTopic')){
   const field=$('#findTopic')
@@ -2148,8 +2534,20 @@ function openAnswerSheet(card){
  close.addEventListener('click',()=>tray.close())
  parent.insertBefore(tray,card)
  tray.append(close,card)
- tray.addEventListener('close',()=>{tray.replaceWith(card)},{once:true})
+ tray.addEventListener('close',()=>{
+  if(!tray.isConnected)return
+  tray.replaceWith(card)
+  if(!dialog.open)main.querySelector('[data-action="jump"]')?.focus({preventScroll:true})
+ },{once:true})
+ close.autofocus=true
+ tray.addEventListener('click',e=>{
+  if(e.target.closest('.grid a[aria-current="step"]')){
+   e.preventDefault()
+   tray.close()
+  }
+ })
  tray.showModal()
+ close.focus({preventScroll:true})
 }
 main.addEventListener('keydown',e=>{
  if(!e.isComposing&&e.key==='Escape'&&quiet&&$('.lessonNav')&&!e.target.closest('dialog,input,textarea,select')){
@@ -2659,7 +3057,7 @@ function bindGraph(){
 }
 function wrongs(){
  const arr=available.filter(x=>s.wrong[x.id])
- return crumbs()+'<h1>复习错题</h1><section class="sheet">'+(arr.length?note('重练答对或自评满分后移出错题。模拟卷原成绩保留。')+questionLinks(arr,'wrong'):note('暂时没有可复习的错题。重做中的模拟卷错题会在交卷后显示。'))+link(id,'返回科目目录','minor')+'</section>'
+ return crumbs()+'<h1>复习错题</h1><section class="sheet">'+(arr.length?note('重练答对或自评满分后移出错题。模拟卷原成绩保留。')+questionLinks(arr,'wrong'):'<div class="emptyReview"><h2>暂时没有错题</h2><p>练习中答错的题会收在这里。模拟卷错题在交卷后显示。</p></div>')+link(id,'返回科目目录','minor')+'</section>'
 }
 const has=r=>!!r?.value?.trim()
 const totalAnswered=()=>p.questions.filter(x=>has(exam.answers[x.id])).length
@@ -2881,6 +3279,8 @@ function render(){
   const nav=a.dataset.nav
   const active=(nav==='home'&&!c&&id!=='sources')||(nav==='sources'&&(id==='sources'||mode==='sources'))
   a.classList.toggle('active',active)
+  if(active)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
  })
  if($('#score')&&a.pending!=null)$('#err').textContent='尚未保存评分'
  document.title=(c?c.title+' · ':'')+'期末复习站'
