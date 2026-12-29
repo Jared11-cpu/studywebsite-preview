@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-vIHNvuztVf5oCLVEYpAPye8/ZoW2j9008kn84w3z4Hg='; style-src 'sha256-vMmKxMcbG4UAYA9H+PZadwvYJ55zLJtSaB3xQdQnRgg='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-Qy6jir0EHl0ER+wr4FiOvmBa3z3CLrCUtOfMOYcBJck='; style-src 'sha256-m2WHhMkWFoGIRVpo6IjGMAjJMkqkJQShjDGQOW3yIVI='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>期末复习站</title>
 <style>/* ============================================================================
@@ -1842,7 +1842,7 @@ body:not(.is-home) main[data-page=wrong] .sheet:has(.emptyReview){
  body:not(.is-home) :is(.panel,.sourceCard,dialog,.sheet:has(.emptyReview)){background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 .atlas{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:18px}
-.atlasHead,.atlasTools,.atlasKey,.atlasReview,#atlasResults{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.atlasHead,.atlasKey,.atlasReview,#atlasResults{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .atlasHead{padding:14px;border-bottom:1px solid var(--line)}
 .atlasHead h1{font-size:21px;margin:0}
 .atlasHead input{flex:1;min-width:min(195px,100%);padding:10px 14px;border-radius:12px;background:var(--canvas);border:1px solid var(--line-strong)}
@@ -1865,8 +1865,7 @@ body:not(.is-home) main[data-page=wrong] .sheet:has(.emptyReview){
 .atlas .kgNode text{font-size:16px;font-weight:400;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}
 .atlas .kgNode.is-selected text{font-weight:750;fill:var(--accent-link)}
 .atlas .kgNode:is(:hover,:focus-visible){opacity:1}
-.atlasTools,.atlasKey{padding:0 14px 10px;font-size:14px}
-.atlasTools{justify-content:flex-end}
+.atlasKey{padding:0 14px 10px;font-size:14px}
 .atlasKey button{display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:10px}
 .atlasKey i{width:12px;height:12px;background:var(--tone);border-radius:50%}
 .atlasKey button:is(:hover,[aria-pressed=true]){background:var(--canvas);box-shadow:inset 0 0 0 1px var(--tone)}
@@ -1887,11 +1886,8 @@ body:not(.is-home) main[data-page=wrong] .sheet:has(.emptyReview){
  .atlasKey i{flex-shrink:0}
  .atlasHead input{flex-basis:100%}
  .atlasHead{gap:5px}
- .atlasTools{padding-bottom:0;justify-content:space-between}
 }/* Interactive circuit */
 .atlasBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;background:var(--canvas);color:var(--ink-secondary);font-size:14px;border-bottom:1px solid var(--line)}
-.atlasBar b,.atlasTools span{font:600 13px ui-monospace,Consolas,monospace;color:var(--accent-link);letter-spacing:.06em}
-.atlasBar b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok-solid);margin-right:8px}
 .atlas .atlasScroll #kgSvg{background-color:var(--surface);background-image:radial-gradient(var(--line-strong) .9px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:18px 18px,108px 108px,108px 108px}
 .atlas .atlasCable{cursor:pointer}
 .atlas .atlasHit{stroke:transparent;fill:none;stroke-width:17;pointer-events:stroke}
@@ -1905,7 +1901,6 @@ body:not(.is-home) main[data-page=wrong] .sheet:has(.emptyReview){
 .atlas .atlasPins,.atlas .atlasGlyph{fill:none;stroke:var(--tone);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .atlas .atlasGlyph{stroke:var(--surface);stroke-width:2.25}
 .atlas .kgNode text{font-weight:500}
-.atlas .atlasTools{border-top:1px solid var(--line);padding:6px 14px;gap:16px}
 .atlas .atlasKey{border-top:1px solid var(--line);padding:6px 14px}
 .atlas .atlasClose{display:block;margin-left:auto;color:var(--accent-link);font-size:14px}
 .atlas .atlasRoute{background:var(--steps-bg);padding:12px;border-radius:14px;font-size:14px}
@@ -2026,6 +2021,378 @@ main[data-page=security]{max-width:840px}
  *,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .is-home .shelf .book:hover,.btn:active:not(:disabled),.option:active,.plain:active,.item:hover{transform:none!important}
 }
+
+/* Reading desk */
+.noteEntry{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:6px 0 14px;background:var(--accent-soft);color:var(--accent-link);font-size:15px;font-weight:650;border-radius:12px}
+.paperLayout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start;margin-top:20px}
+.paperNav,.paperBody{border-radius:20px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.paperNav{padding:14px;position:sticky;top:84px;max-height:calc(100dvh - 105px);overflow:auto}
+.paperNav input{width:100%;border-radius:12px;background:var(--canvas);border:1px solid var(--line-strong);min-height:46px;padding:0 12px;font-size:15px}
+.paperNav summary,.paperNav a{cursor:pointer;min-height:44px;padding:11px 8px;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+.paperNav a{display:block;color:var(--ink-secondary);border-radius:10px;padding-left:18px}
+.paperNav summary{font-weight:650}
+.paperNav a:hover,.paperNav a.chosen{background:var(--accent-soft);color:var(--accent-link)}
+.paperNav nav details{border-top:1px solid var(--line)}
+.paperBody{padding:clamp(18px,4vw,50px);font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+.paperBody h1{font-size:clamp(24px,3vw,36px);margin:12px 0;line-height:1.3}
+.paperBody h3{margin:30px 0 12px;font-size:20px;color:var(--accent-link);line-height:1.45}
+.paperBody p{margin:10px 0;white-space:pre-wrap}
+.paperTop,.paper-caption{font-size:14px;font-weight:600;color:var(--ink-secondary)}
+.paper-item{position:relative;padding-left:18px}
+.paper-item:before{content:"";position:absolute;top:.8em;left:0;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.paperLinks,.paperBody footer{display:flex;flex-wrap:wrap;gap:6px 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.paperLinks a{display:flex;align-items:center;min-height:44px;font-size:14px}
+.paperBody footer{margin:36px 0 0;border:none;justify-content:space-between}
+.paperBody .codeBlock{max-width:100%;overflow:auto}
+.paperBody pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}
+.paperTable{overflow:auto;margin:18px 0}
+.paperTable table{width:100%;border-collapse:collapse;font-size:14px}
+.paperTable td{min-width:85px;padding:9px;border:1px solid var(--line-strong)}
+.paperTable tr:first-child{background:var(--accent-soft);font-weight:650}
+.paperImage{display:block;margin:18px auto;max-width:100%;cursor:zoom-in}
+.paperImage img{display:block;max-width:100%;height:auto;border-radius:8px}
+dialog.paperLight{position:fixed;inset:0;width:96vw;max-width:96vw;height:92dvh;max-height:92dvh;overflow:auto;background:var(--surface);padding:8px}
+.paperLight button{position:sticky;top:0;left:0}
+.paperLight img{display:block;margin:auto;max-height:80dvh;max-width:100%;cursor:zoom-in}
+.paperLight.actual img{max-height:none;max-width:none;cursor:zoom-out}
+.atlas .atlasScroll #kgSvg{min-width:0;aspect-ratio:920/692;background-image:radial-gradient(var(--line-strong) .8px,transparent 1px);background-size:20px 20px}
+.atlas .atlasScroll{max-height:none}
+.atlas .atlasMap{display:flex;flex-direction:column}
+.atlas .atlasKey{order:-2;border-top:0;border-bottom:1px solid var(--line)}
+.atlas .atlasKey button{font-weight:550}
+.atlas .atlasBar{border-block:1px solid var(--line);background:var(--surface)}
+.atlas .atlasHead{border-bottom:0}
+.atlas .atlasHead h1{letter-spacing:0}
+.atlas #kgDetail{scroll-margin-top:92px}
+.atlas .atlasClose{position:sticky;top:0;background:var(--surface);padding-inline:12px;border-radius:12px;z-index:1}
+.atlas #kgDetail:not([hidden]){padding-top:6px}
+@media(max-width:800px){
+ .paperLayout{display:block;margin-top:10px}
+ .paperNav{position:static;margin-bottom:12px;max-height:48dvh;padding:10px 12px 2px}
+ .paperBody{font-size:16px}
+ .paperBody h3{font-size:18px}
+ .tabs:has(a[href="#/db/notes"]){display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0!important}
+ .tabs:has(a[href="#/db/notes"]) a{padding:2px!important;font-size:12px!important;min-height:44px;white-space:normal}
+}
+@media(max-width:760px){
+ .atlas{margin-top:8px;border-radius:16px}
+ .atlas .atlasScroll #kgSvg{aspect-ratio:auto;height:auto;max-width:490px;margin:auto;touch-action:pan-y pinch-zoom}
+ .atlas #kgSvg .atlasChapter{fill:var(--ink-secondary);font-size:15px;font-weight:700;pointer-events:none;paint-order:stroke;stroke:var(--surface);stroke-width:6}
+ .atlas #kgSvg .kgNode text{font-size:16px;font-weight:550}
+ .atlas .atlasHead{display:grid;grid-template-columns:repeat(4,1fr);padding:12px;gap:8px 4px}
+ .atlas .atlasHead h1,.atlas .atlasHead span{grid-column:span 2}
+ .atlas .atlasHead span{text-align:right;font-size:12px}
+ .atlas .atlasHead input{grid-column:1/-1;min-width:0;width:100%;font-size:16px}
+ .atlas .atlasHead button{padding:4px;font-size:13px}
+ .atlas #atlasDraw{grid-column:1/-1;background:var(--accent-link);color:var(--surface)}
+ .atlas .atlasBar{font-size:12px;padding:4px 10px;gap:4px}
+ .atlas .atlasBar span{flex:1}
+ .atlas .atlasKey{padding:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atlas .atlasKey button{font-size:12px;padding:4px}
+ .atlas .kgNode .atlasTarget{display:none}
+ .atlas .kgNode .orbit{stroke-width:3}
+ .atlas .atlasBody{position:relative}
+ .atlas #kgDetail:not([hidden]){position:fixed;z-index:40;bottom:0;left:0;right:0;max-height:57dvh;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:var(--shadow-card);padding-bottom:calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+}
+.paperJump{max-width:100%;width:100%;padding:10px 12px;border-radius:12px;background:var(--canvas);color:var(--ink);border:1px solid var(--line-strong);font-size:15px;min-height:44px}
+.paperBody h3{scroll-margin-top:120px}
+.atlas .kgChip{display:flex;justify-content:center;align-items:center}
+@media(max-width:760px){
+ .atlas #kgDetail:not([hidden]){top:auto;box-shadow:0 -8px 30px var(--line);padding-top:0}
+ .atlas .atlasHead{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .atlas .atlasHead input{grid-column:1/4;grid-row:2}
+ .atlas .atlasHead #atlasDraw{grid-column:4;grid-row:2;line-height:1.2}
+ .atlas .atlasHead .kgChip{padding:2px}
+ .atlas .atlasKey button{justify-content:flex-start}
+}
+.paperOutline{display:none}
+@media(min-width:761px){
+ main.wrap:has(.paperLayout){padding-top:14px;width:min(1460px,calc(100% - 56px));display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
+ main.wrap:has(.paperLayout)>*{grid-column:1/-1;min-width:0}
+ main.wrap:has(.paperLayout)>nav:first-child{grid-column:1;margin:0}
+ main.wrap:has(.paperLayout)>.tabs{grid-column:2;margin:0;justify-self:end}
+ .atlas,.paperLayout{margin:0}
+ .atlas{--map-height:clamp(415px,calc(100dvh - 272px),780px)}
+ .atlas .atlasScroll #kgSvg{aspect-ratio:auto;max-width:none;height:var(--map-height);touch-action:pan-y pinch-zoom}
+ .atlas .atlasHead{padding:9px 16px}
+ .atlas .atlasBar{padding-block:2px}
+ .atlas .atlasKey{border:0;gap:2px;padding:2px 8px}
+
+ .paperLayout{width:min(100%,1250px);justify-self:center;grid-template-columns:clamp(228px,23vw,300px) minmax(0,1fr)}
+ .paperBody{padding:28px clamp(24px,3vw,48px)}
+ .paperNav{top:78px;max-height:calc(100dvh - 96px);scrollbar-gutter:stable}
+}
+@media(min-width:1101px){
+ .atlas{overflow:clip}
+ .atlas #kgDetail:not([hidden]){max-height:var(--map-height);width:clamp(315px,27vw,390px);overscroll-behavior:contain}
+}
+@media(min-width:1340px){
+ .paperLayout:has(.paperOutline){width:100%;grid-template-columns:270px minmax(0,1fr) 230px}
+ .paperLayout:has(.paperOutline) .paperJump{display:none}
+ .paperOutline{display:grid;gap:5px;position:sticky;top:78px;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--surface);max-height:calc(100dvh - 96px);overflow:auto}
+ .paperOutline strong{padding:6px 8px 12px;border-bottom:1px solid var(--line)}
+ .paperOutline button{text-align:left;padding:8px;font-size:14px;line-height:1.5;color:var(--ink-secondary);border-radius:10px;overflow-wrap:anywhere}
+ .paperOutline button:is(:hover,:focus-visible){color:var(--accent-link);background:var(--canvas)}
+}
+
+.atlas .atlasBar{background:var(--canvas)}
+.atlas .atlasBar .atlasKey{order:0;border:0;padding:0}
+.atlas #atlasHint{margin-left:auto;font-size:13px}
+.atlas #atlasAll{margin-left:0}
+.atlas .atlasScroll{overflow:visible}
+.atlas .atlasScroll #kgSvg{cursor:default}
+.atlas .atlasKey button{color:var(--ink)}
+@media(min-width:761px){
+
+ .atlas .atlasBar{gap:8px;padding:5px 16px}
+ .atlas .atlasKey{display:flex;gap:6px;flex:1}
+ .atlas .atlasKey button{min-height:36px}
+ .atlas #atlasAll{min-height:36px}
+ .atlas #kgSvg .kgNode text{font-size:16px}
+ .atlas #kgDetail:not([hidden]){padding-inline:18px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .atlas #atlasHint{display:none}
+ .atlas .atlasKey button{font-size:13px;padding-inline:5px}
+}
+@media(max-width:760px){
+ .atlas .atlasBar .atlasKey{flex-basis:100%;display:grid;order:1;border-top:1px solid var(--line)}
+ .atlas #atlasHint{margin:0;font-size:12px}
+}
+.atlas .atlasScroll #kgSvg{cursor:grab;touch-action:pan-y;overflow:hidden}
+.atlas .atlasScroll #kgSvg.dragging{cursor:grabbing}
+.atlas .atlasScroll #kgSvg:focus-visible{outline:2px solid var(--accent-link);outline-offset:-3px}
+
+.topicMap{margin:0 0 16px;scroll-margin-top:84px;min-width:0}
+.topicMap .atlas{margin-top:4px;--map-height:clamp(320px,40dvh,384px)}
+.topicMap .atlas .atlasHead{padding-block:5px}
+.topicMap .atlas .atlasBar{padding-block:2px}
+.topicMap .atlas #atlasResults{max-height:100px;overflow:auto}
+.topicMap .atlas #kgSvg .kgNode text{font-size:18px}
+@media(max-width:760px){
+ .topicMap .atlas .atlasScroll{max-height:36dvh;overflow:auto}
+ .topicMap .atlas #kgSvg .kgNode text{font-size:16px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .topicMap .atlas #kgDetail:not([hidden]){max-height:30dvh}
+}
+.topicMap .atlasHead .small{white-space:nowrap}
+@media(min-width:1101px){.topicMap .atlas #kgDetail:not([hidden]){width:32%}}
+.topicMap .atlas{margin-top:0;border-radius:18px;--map-height:clamp(360px,45dvh,436px)}
+.topicMap #kgDetail{scrollbar-gutter:stable;background:var(--surface)}
+.topicMap #kgDetail .kgSideTitle{position:sticky;top:0;z-index:2;display:flex;align-items:center;min-height:44px;background:var(--surface);border-bottom:1px solid var(--line);font-weight:650;font-size:15px;margin-bottom:12px}
+.topicMap #kgDetail .atlasClose{padding:0;font-size:13px;font-weight:400}
+.topicMap #kgDetail h2{font-size:19px;margin:8px 0}
+.topicMap #kgDetail h3{font-size:15px;margin:12px 0 4px}
+.topicMap #kgDetail .briefBody{font-size:15px}
+.topicMap .kgSteps{padding-block:8px;border-top:1px solid var(--line);font-size:15px}
+.topicMap .kgSteps summary{color:var(--accent-link);cursor:pointer;font-weight:600}
+.topicMap .kgStart{display:block;text-align:left;color:var(--accent-link);padding:7px 0;font-size:14px;min-height:34px}
+.topicMap .kgStart:hover{text-decoration:underline}
+.topicMap #kgDetail .kgSummary{display:flex;gap:4px}
+.topicMap #kgDetail .kgStat{flex:1;padding:5px 1px;display:grid;text-align:center}
+.topicMap #kgDetail .kgStat span{font-size:12px}
+@media(min-width:960px){
+ .topicMap .atlasBody{display:flex}
+ .topicMap .atlas #kgDetail:not([hidden]){width:33%;height:var(--map-height);max-height:var(--map-height);border-top:0;border-left:1px solid var(--line);padding:0 16px 16px;overscroll-behavior:contain}
+ .topicMap .atlas #kgDetail.is-guide{padding-top:12px}
+}
+@media(max-width:959px){
+ .topicMap #kgDetail.is-guide{display:none}
+}
+@media(max-width:959px){
+ .topicMap .atlas #kgDetail:not([hidden]){position:fixed;left:auto;top:0;right:0;bottom:0;width:min(90vw,370px);max-height:100dvh;border-radius:18px 0 0 18px;padding-top:env(safe-area-inset-top);background:var(--surface);overscroll-behavior:contain;box-shadow:-10px 0 36px #0002;z-index:100}
+}
+
+.catalogGrid:has(.topicMap){grid-template-columns:minmax(0,1fr)}
+.catalogGrid:has(.topicMap)>section>.search{display:none}
+.catalogGrid:has(.topicMap)>aside{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.catalogGrid:has(.topicMap)>aside .chapters:empty{display:none}
+.catalogGrid #results>.tabs{scroll-margin-top:112px}
+.catalogGrid .topicMap #kgDetail[hidden],.catalogGrid .topicMap #kgDetail.is-guide:empty{display:none}
+@media(max-width:959px){.catalogGrid .topicMap #kgDetail.is-guide{display:none}}
+@media(max-width:800px){.catalogGrid .topicMap #kgDetail:not(.is-guide){display:block}}
+@media(max-width:760px){
+ .topicMap .atlas .atlasHead .small{display:none}
+ .topicMap .atlas .atlasHead input,.topicMap .atlas .atlasHead #atlasDraw{grid-row:1}
+ .topicMap .atlas .atlasHead .kgChip{grid-row:2}
+}
+.mapShade{display:none}
+@media(max-width:959px){
+ .topicMap #kgDetail:not(.is-guide)+.mapShade{display:block;position:fixed;inset:0;background:#0b193653;z-index:99;width:100%;height:100%}
+ body:has(.topicMap #kgDetail:not(.is-guide)){overflow:hidden}
+ .topicMap #kgDetail .kgSideTitle{padding-top:env(safe-area-inset-top)}
+ .topicMap #kgDetail .atlasClose{min-height:44px}
+}
+@media(max-width:760px){
+ .topicMap .atlas #atlasHint{display:none}
+ .topicMap .atlas .atlasBar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;padding:6px 10px}
+ .topicMap .atlasJump{width:100%;min-width:0;font:inherit;font-size:16px;height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;padding-inline:10px}
+ .topicMap .atlas .atlasScroll{max-height:clamp(260px,calc(100dvh - 362px),510px);scrollbar-width:thin}
+ .topicMap .atlas #kgSvg .kgNode .atlasTarget{display:block;pointer-events:all}
+ .topicMap .atlas #kgSvg .kgNode:not(.is-selected):not(:focus-visible) .atlasTarget{fill:transparent;stroke:none}
+ .topicMap .atlas #kgSvg .kgNode:active .atlasTarget{fill:var(--accent-soft)}
+ .topicMap .atlas #kgSvg .kgEdge:not(.is-active){stroke-width:1.4;opacity:.42}
+ .topicMap .atlas #kgSvg .atlasChapter{font-weight:700;fill:var(--ink)}
+ .topicMap .atlas #kgDetail:not([hidden]){padding-top:0}
+ .topicMap .atlas #atlasResults:not(:empty){flex-wrap:nowrap;overflow-x:auto;max-height:78px}
+ .topicMap #atlasResults button{flex-shrink:0;max-width:80%;white-space:normal}
+}
+
+.atlas #kgSvg .kgNode.offPage{display:none}
+.topicMap .mapPrev,.topicMap .mapNext{height:44px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--accent-link);font-size:26px;line-height:1}
+.topicMap .atlasBar button:disabled{opacity:.32;cursor:default}
+.topicMap .mapFoot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:4px 12px;color:var(--ink-secondary);font-size:13px}
+.topicMap .mapFoot #atlasAll{min-height:44px}
+.topicMap .atlas .atlasJump{padding-inline:5px;font-size:14px;font-weight:600;text-align:center}
+@media(max-width:760px){
+ .topicMap .atlas .atlasScroll #kgSvg{max-width:390px}
+ .topicMap .atlas .atlasScroll{max-height:clamp(275px,calc(100dvh - 398px),380px)}
+}
+@media(max-width:360px){
+ .topicMap .atlas .atlasBar{gap:4px;padding-inline:6px}
+ .topicMap .atlas .atlasJump{font-size:12px;padding-inline:2px}
+}
+
+/* Frost the backing layer independently so the mobile drawer stays viewport-fixed. */
+.topicMap .atlas{
+ position:relative;background:transparent;border-color:var(--edge);
+ box-shadow:var(--rim-shadow),0 14px 34px var(--shade);
+ --map-pane:color-mix(in srgb,var(--frost-strong) 64%,transparent);
+ --map-rule:color-mix(in srgb,var(--water-text) 13%,transparent)
+}
+.topicMap .atlas::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(128deg,var(--reflection),transparent 36%,transparent 73%,var(--inner)),var(--frost);
+ -webkit-backdrop-filter:var(--frost-filter);backdrop-filter:var(--frost-filter);
+ box-shadow:inset 0 1px 1px var(--edge),inset 0 -1px 0 var(--inner)
+}
+.topicMap .atlas>:is(.atlasBody,.atlasHead,.atlasBar,#atlasResults){position:relative}
+.topicMap .atlas .atlasBar,.topicMap .atlas .mapFoot{
+ background:var(--map-pane);border-color:var(--map-rule);color:var(--water-text);
+ box-shadow:inset 0 1px 0 var(--inner)
+}
+.topicMap .atlas :is(.atlasHead input,.kgChip:not(.selected),.atlasJump,.mapPrev,.mapNext,#atlasAll[aria-pressed=false]){
+ background:var(--frost-strong);border-color:var(--edge);color:var(--water-ink);
+ box-shadow:inset 0 1px 0 var(--inner),0 2px 6px var(--shade)
+}
+.topicMap .atlas .atlasHead input::placeholder{color:var(--water-text)}
+.topicMap .atlas .atlasMap{
+ background:radial-gradient(ellipse at 0 93%,color-mix(in srgb,var(--glow-left) 30%,transparent),transparent 64%),
+ radial-gradient(ellipse at 98% 0,color-mix(in srgb,var(--glow-right) 29%,transparent),transparent 68%),
+ linear-gradient(145deg,var(--map-pane),transparent 54%,var(--map-pane))
+}
+.topicMap .atlas .atlasScroll #kgSvg{
+ background:radial-gradient(var(--map-rule) .85px,transparent 1px) 0 0/19px 19px
+}
+.topicMap .atlas #kgSvg .kgNode text{stroke:var(--frost-strong);stroke-width:3px;fill:var(--water-ink)}
+.topicMap .atlas #kgSvg .kgNode.is-selected text{fill:var(--accent-link)}
+.topicMap .atlas #kgSvg .kgNode .orbit{fill:var(--frost-strong)}
+.topicMap .atlas #kgSvg .kgEdge:not(.is-active){stroke:var(--water-text);opacity:.49}
+.topicMap .atlas #kgSvg .kgEdge.is-dim{opacity:.17}
+.topicMap .atlas #kgDetail:not([hidden]){
+ background:var(--frost-strong);border-color:var(--edge);color:var(--water-ink);
+ -webkit-backdrop-filter:var(--frost-filter);backdrop-filter:var(--frost-filter)
+}
+.topicMap .atlas #kgDetail .kgSideTitle{
+ background:color-mix(in srgb,var(--mist) 90%,var(--frost-strong));border-color:var(--map-rule);
+ margin-inline:-16px;padding-inline:16px
+}
+.topicMap .atlas #kgDetail :is(.atlasClose,.kgStat){background:transparent}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ .topicMap .atlas::before,.topicMap .atlas .atlasMap,.topicMap .atlas #kgDetail:not([hidden]),.topicMap .atlas .atlasScroll #kgSvg{
+  background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none
+ }
+}
+.topicMap .atlas #kgSvg .kgNode.is-dim{opacity:.42}
+.topicMap .atlas #kgDetail:not([hidden]){scrollbar-gutter:auto;padding-inline:16px}
+.topicMap .atlas #kgDetail .kgSideTitle{background:color-mix(in srgb,var(--mist) 80%,var(--frost-strong))}
+
+/* Keep the graph and the reading pane aligned with the desktop navigation. */
+@media(min-width:960px){
+ body:has(.topicMap) :is(header .wrap,main.wrap){width:min(1440px,calc(100% - 64px))}
+ .topicMap .atlas{--map-height:clamp(350px,min(39vw,calc(100dvh - 307px)),560px);border-radius:22px}
+ .topicMap .atlas #kgDetail:not([hidden]){width:clamp(300px,29vw,418px);padding-inline:20px}
+ .topicMap .atlas #kgDetail .kgSideTitle{margin-inline:-20px;padding-inline:20px}
+ .topicMap .atlas #kgDetail .briefBody{font-size:clamp(15px,1.1vw,17px)}
+ .topicMap .atlas #kgSvg .kgNode text{font-size:17px}
+ .topicMap .atlas #kgSvg .kgNode.is-dim{opacity:.52}
+ .topicMap .atlas #kgSvg .kgNode:is(:hover,:focus-visible){opacity:1}
+ .catalogGrid:has(.topicMap)>aside .panel{margin-top:0}
+ .catalogGrid:has(.topicMap) #results>.tabs{scroll-margin-top:78px}
+}
+@media(min-width:960px) and (max-width:1150px){
+ body:has(.topicMap) :is(header .wrap,main.wrap){width:calc(100% - 32px)}
+ .topicMap .atlas #kgSvg .kgNode text{font-size:18px}
+}
+
+/* The category key, dots and focused relations share a single palette. */
+.topicMap .atlas .atlasMap{
+ --trace:color-mix(in srgb,var(--water-text) 75%,var(--surface));
+ background:radial-gradient(ellipse at 0 90%,color-mix(in srgb,var(--glow-left) 25%,transparent),transparent 70%),
+ radial-gradient(ellipse at 95% 0,color-mix(in srgb,var(--glow-right) 22%,transparent),transparent 75%),var(--frost);
+ overflow:hidden
+}
+.topicMap .atlas .atlasScroll #kgSvg{background:radial-gradient(var(--inner) .9px,transparent 1.2px) 0 0/21px 21px}
+.topicMap .atlas #kgSvg .kgNode .atlasTarget{fill:transparent;stroke:none;pointer-events:all}
+.topicMap .atlas #kgSvg .kgNode .pearlAura{fill:var(--tone);stroke:none;opacity:0;pointer-events:none}
+.topicMap .atlas #kgSvg .kgNode .pearl{fill:var(--tone);stroke:white;stroke-width:2.4;pointer-events:none}
+.topicMap .atlas #kgSvg .kgNode .unitName{font-size:18px;font-weight:500;fill:var(--water-ink);stroke:var(--mist);stroke-width:5px;stroke-opacity:.96;pointer-events:none}
+.topicMap .atlas #kgSvg .kgNode:is(:hover,:focus-visible,.is-selected) .pearlAura{opacity:.5;stroke:var(--tone);stroke-width:2}
+.topicMap .atlas #kgSvg .kgNode:is(:hover,:focus-visible,.is-selected) .unitName{font-weight:750;fill:var(--accent-link)}
+.topicMap .atlas #kgSvg .kgNode.is-dim:not(:hover){opacity:.58}
+.topicMap .atlas #kgSvg .kgEdge:not(.is-active){stroke:var(--trace);stroke-width:2;opacity:.54}
+.topicMap .atlas #kgSvg .atlasCable:is(:focus-visible,:hover) .kgEdge,.topicMap .atlas #kgSvg .kgEdge.is-active{stroke:var(--accent-link);stroke-width:3;stroke-dasharray:none;opacity:1;marker-end:url(#signalArrow)}
+.topicMap #signalArrow path{fill:var(--accent-link)}
+.boardTitle{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:10px 16px;gap:10px;color:var(--water-text);border-bottom:1px solid var(--inner)}
+.boardTitle b{color:var(--water-ink);font-weight:600}
+.paneSwitch,.boardChoices{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0;padding:4px;border-radius:12px;background:var(--line)}
+.paneSwitch button,.boardChoices button{flex:1;padding:6px 4px;font-size:14px;white-space:nowrap;color:var(--water-ink);border-radius:9px;min-height:40px}
+.paneSwitch [aria-pressed=true],.boardChoices [aria-pressed=true]{background:var(--surface);color:var(--accent-link);box-shadow:var(--shadow-card);font-weight:600}
+.boardQuiz{line-height:1.7;font-size:15px}
+.boardQuiz label{display:flex;align-items:baseline;gap:8px;margin:6px 0;padding:10px;background:var(--canvas);border-radius:10px}
+.boardQuiz textarea{width:100%;background:var(--surface);color:var(--ink);border-radius:9px;padding:10px}
+.boardQuiz summary{padding:12px 0;font-weight:600;color:var(--accent-link)}
+.boardQuiz pre{background:#10233e;color:#f1f7ff}
+.topicMap .atlas #kgDetail .kgStart{display:block;width:100%;padding:11px 10px;border-bottom:1px solid var(--line)}
+@media(min-width:960px){
+ body:has(.topicMap) :is(header .wrap,main.wrap){width:min(1730px,calc(100% - 40px))}
+ .topicMap .atlas{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,32vw,500px);gap:0 16px;border:none;background:transparent;box-shadow:none;overflow:visible}
+ .topicMap .atlas::before{grid-column:1;grid-row:1/5;display:block}
+ .topicMap .atlas .atlasBody{display:contents}
+ .topicMap .atlas :is(.atlasHead,.atlasBar,#atlasResults,.atlasMap){grid-column:1}
+ .topicMap .atlas .atlasHead{background:var(--frost-strong);border-radius:16px 16px 0 0;padding:10px}
+ .topicMap .atlas .atlasBar{background:var(--frost-strong);padding:4px 9px}
+ .topicMap .atlas .atlasKey{flex:1;gap:0;justify-content:space-around}
+ .topicMap .atlas .atlasKey button{font-size:13px;padding:4px}
+ .topicMap .atlas .atlasKey i{box-shadow:inset 0 0 0 1px var(--line)}
+ .topicMap .atlas #atlasHint{display:none}
+ .topicMap .atlas .atlasMap{border-radius:0 0 16px 16px;box-shadow:var(--rim-shadow)}
+ .topicMap .atlas .atlasScroll #kgSvg{height:auto;aspect-ratio:auto}
+ .topicMap .atlas #kgDetail:not([hidden]){grid-column:2;grid-row:1/5;position:absolute;inset:0;width:auto;height:100%;max-height:none;border:1px solid var(--edge);border-radius:16px;box-shadow:var(--rim-shadow)}
+ .topicMap .atlas #kgDetail h2{font-size:21px}
+ .topicMap .atlas .atlasHead .small{display:none}
+ .topicMap .atlas .atlasHead input{min-width:124px}
+ .topicMap .atlas .atlasHead .kgChip{padding-inline:10px}
+}
+@media(max-width:760px){
+ .topicMap .atlas #kgSvg .kgNode .unitName{font-size:14.5px}
+ .topicMap .atlas .atlasMap{border-radius:0}
+}
+@media(min-width:960px){
+ .topicMap .atlas .atlasScroll #kgSvg{max-height:max(454px,calc(100dvh - 300px))}
+ .topicMap .atlas #kgSvg .kgNode .unitName{font-size:17.5px}
+ .topicMap .atlas .atlasHead{padding-block:6px}
+ .topicMap .atlas .atlasBar{padding-block:0}
+ .topicMap .boardTitle{padding-block:6px}
+}
+
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ .topicMap .atlas .atlasMap,.topicMap .atlas .atlasScroll #kgSvg{background:var(--surface)}
+}
+.topicMap .atlas #kgSvg .nodeSymbol{fill:none;stroke:white;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.topicMap .atlas #kgSvg .kgNode .pearl{fill:color-mix(in srgb,var(--tone) 82%,#0a2648)}
+.topicMap .atlas #kgSvg .kgNode:is(:hover,:focus-visible,.is-selected) .pearl{stroke-width:2.5}
 </style>
 </head>
 <body>
@@ -2366,7 +2733,7 @@ const briefs={"co-syllabus":["把题型分值换算成可检查的得分步骤�
 const $=s=>document.querySelector(s)
 const main=$('main'), dialog=$('dialog')
 const titles={db:'数据库',co:'计算机组成原理',asm:'汇编语言'}
-const local=true
+const local=location.protocol.startsWith('file')
 let courses={},ready=false,client=null
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 function codeBlock(text){
@@ -2383,7 +2750,7 @@ const btn=(a,s,cls='btn',value='')=>`<button type="button" class="${cls}" data-a
 const bar=(n,m)=>`<progress value="${n}" max="${m||1}" aria-label="完成进度"></progress>`
 const list=(arr,tag='ul')=>`<${tag}>${arr.map(s=>'<li>'+rich(s)+'</li>').join('')}</${tag}>`
 const note=s=>'<div class="note">'+s+'</div>'
-const key=id=>'studywebsite.preview.v1.'+id
+const key=id=>'final-study.v1.'+id
 const cache={},raws={}
 let storage=true, conflict=false
 const MAX_RETAKES=5,MAX_ATTEMPTS=MAX_RETAKES+1
@@ -2514,7 +2881,7 @@ function localTools(){
     try{
      if(!storage||conflict)throw Error()
      const next=subjects.map(k=>JSON.stringify(data[k]))
-     localStorage.setItem('studywebsite.preview.previous',JSON.stringify(cache))
+     localStorage.setItem('review.offline.previous',JSON.stringify(cache))
      try{subjects.forEach((k,i)=>localStorage.setItem(key(k),next[i]))}
      catch(error){
       for(const k of subjects)raws[k]==null?localStorage.removeItem(key(k)):localStorage.setItem(key(k),raws[k])
@@ -2760,7 +3127,7 @@ function home(){
  const action=pending.length?'继续答卷':resumeKind==='q'?'继续练习':'继续阅读'
  const hero=`<div class="libraryLayout">
  <div class="shelf"><section class="studyHome">
- <h1>我的科目</h1><div class="heroMetrics">${[listCourses.length,totalTopics,totalExamples,totalPapers].map((n,i)=>
+ <h1>我的科目</h1>${noteEntry()}<div class="heroMetrics">${[listCourses.length,totalTopics,totalExamples,totalPapers].map((n,i)=>
    '<span class="metricItem"><b>'+n+'</b> '+['门课','个考点','道例题','套试卷'][i]+'</span>').join('')}</div>
   <label class="homeSearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="findTopic" placeholder="搜索考点或实验" aria-label="搜索三科知识点" aria-controls="hits"></label>
  </section><div id="hits" aria-live="polite" hidden></div>
@@ -2833,6 +3200,92 @@ function inlineBrief(t){
 }
 const securityCards=securityChapters.flatMap(([section,items],group)=>
  items.map(([title,principle,example,pitfall,ask,answer,extra])=>({section,group,title,principle,example,pitfall,ask,answer,extra})))
+const courseLibrary=[]
+function noteEntry(){
+ return courseLibrary.length?link('db/notes','语雀笔记 · '+courseLibrary.length+' 篇  →','noteEntry'):''
+}
+function noteView(){
+ const doc=Number(arg)||0,chapter=Number(route[3])||0
+ const book=courseLibrary[doc]
+ if(!book?.[1][chapter])return ''
+ const [title,sections]=book,[heading,blocks]=sections[chapter]
+ const path=(i,j=0)=>'db/notes/'+i+'/'+j
+ const topics=['db-key','db-key','db-integrity','db-integrity','db-join','db-group','db-subquery','db-schedule','db-recovery','db-normal','db-schedule']
+ let tid=topics[doc]
+ for(const [term,key] of [['空值','null'],['分组','group'],['连接','join'],['子查询','subquery'],['闭包','closure'],['候选','candidates'],['分解','decomp'],['恢复','recovery']])if(heading.includes(term))tid='db-'+key
+ const pager=(i,j,label)=>i<0||i>=courseLibrary.length?'':link(path(i,j),label,'btn')
+ const renderBlock=([kind,v],i)=>{
+  if(kind==='code')return codeBlock(v)
+  if(kind==='image'||kind==='board')return '<button class="paperImage" data-figure="'+i+'" aria-label="放大插图"><img loading="lazy" src="data:image/png;base64,'+v+'" alt="'+esc(heading)+' 插图"></button>'
+  if(kind==='table')return '<div class="paperTable" tabindex="0"><table>'+v.map(row=>'<tr>'+row.map(([txt,r,c])=>'<td rowspan="'+r+'" colspan="'+c+'">'+esc(txt)+'</td>').join('')+'</tr>').join('')+'</table></div>'
+  if(kind==='sub')return '<h3>'+esc(v)+'</h3>'
+  if(kind==='file')return '<p class="small">原文附件 · '+esc(v)+'（未打包）</p>'
+  return '<p class="paper-'+kind+'">'+esc(v)+'</p>'
+ }
+ const nav=courseLibrary.map(([t,parts],i)=>'<details '+(doc===i?'open':'')+'><summary>'+esc(t)+'</summary>'+parts.map(([h],j)=>link(path(i,j),esc(h),doc===i&&chapter===j?'chosen':'')).join('')+'</details>').join('')
+ return crumbs('语雀笔记')+subjectTabs('notes')+
+ `<div class="paperLayout"><aside class="paperNav"><input type="search" id="paperFind" placeholder="搜索 11 篇笔记与代码" aria-label="搜索语雀全文"><div id="paperMatches" aria-live="polite"></div><details class="paperIndex"><summary>目录 · ${esc(title)}</summary><nav>${nav}</nav></details></aside>
+ <article class="paperBody"><div class="paperTop">${esc(title)}　${chapter+1} / ${sections.length}</div>
+ <h1>${esc(heading)}</h1><div class="paperLinks">${link('db?map='+tid,'关联图谱')}${link('db/topic/'+tid,'知识点与例题')}${doc===8?link('db/security','安全专项 32 题'):''}</div>
+ ${blocks.map(renderBlock).join('')}
+ <footer>${chapter?pager(doc,chapter-1,'← 上一节'):pager(doc-1,courseLibrary[doc-1]?.[1].length-1,'← 上一篇')}${chapter+1<sections.length?pager(doc,chapter+1,'下一节 →'):pager(doc+1,0,'下一篇 →')}</footer>
+ </article></div>`
+}
+function bindNotes(){
+ const page=$('.paperBody')
+ for(const h of page.querySelectorAll('h3'))h.tabIndex=-1
+ if(page.querySelectorAll('h3').length>1){
+  const jump=document.createElement('select')
+  jump.className='paperJump'
+  jump.setAttribute('aria-label','本节小标题')
+  jump.add(new Option('跳转到本节小标题',''))
+  const titles=[...page.querySelectorAll('h3')]
+  titles.forEach((h,i)=>jump.add(new Option(h.textContent,String(i))))
+  jump.addEventListener('change',()=>{if(jump.value){const h=titles[Number(jump.value)];h.focus({preventScroll:true});h.scrollIntoView({block:'start'})}})
+  page.querySelector('.paperLinks').after(jump)
+  const outline=document.createElement('nav')
+  outline.className='paperOutline'
+  outline.setAttribute('aria-label','本节目录')
+  outline.innerHTML='<strong>本节目录</strong>'
+  titles.forEach((h,i)=>{
+   const button=document.createElement('button')
+   button.textContent=h.textContent
+   button.addEventListener('click',()=>{jump.value=String(i);jump.dispatchEvent(new Event('change'))})
+   outline.append(button)
+  })
+  page.after(outline)
+ }
+ const input=$('#paperFind'),results=$('#paperMatches')
+ const toc=$('.paperIndex')
+ toc.open=innerWidth>800
+ input.addEventListener('input',()=>{
+  const term=input.value.trim().toLowerCase()
+  results.replaceChildren()
+  if(!term){toc.open=innerWidth>800;return}
+  toc.open=false
+  const hits=[]
+  courseLibrary.forEach(([title,sections],i)=>sections.forEach(([name,blocks],j)=>{
+   const value=[title,name,...blocks.filter(([k])=>!['image','board'].includes(k)).map(([,v])=>String(v))].join(' ')
+   const index=value.toLowerCase().indexOf(term)
+   if(index>=0)hits.push(link('db/notes/'+i+'/'+j,'<strong>'+esc(name)+'</strong><br>'+esc(value.slice(Math.max(0,index-10),index+34))))
+  }))
+  results.innerHTML='<small>匹配 '+hits.length+' 节</small>'+hits.join('')
+ })
+ input.addEventListener('keydown',e=>{if(!e.isComposing&&e.key==='Enter')results.querySelector('a')?.click()})
+ $('.paperBody').addEventListener('click',e=>{
+  const figure=e.target.closest('.paperImage')
+  if(!figure)return
+  const box=document.createElement('dialog')
+  box.className='paperLight'
+  box.innerHTML='<button class="btn">关闭大图</button>'
+  box.append(figure.querySelector('img').cloneNode())
+  main.append(box)
+  box.addEventListener('click',e=>{if(e.target.tagName==='IMG')box.classList.toggle('actual');else box.close()})
+  box.addEventListener('close',()=>{box.remove();figure.focus()})
+  box.showModal()
+ })
+}
+
 function moduleLink(){
  return id==='db'?link('db/security','<span><small>干货 · 模块 8</small><strong>数据库安全管理</strong></span><span>'+securityCards.length+' 题 ›</span>','securityLink'):''
 }
@@ -2869,7 +3322,7 @@ function bindSecurity(){
 
 function deck(){
  const pick=topic||c.topics[0]
- return crumbs('干货')+'<h1>'+esc(c.title)+' · 干货</h1>'+subjectTabs('briefs')+moduleLink()+
+ return crumbs('干货')+'<h1>'+esc(c.title)+' · 干货</h1>'+subjectTabs('briefs')+(id==='db'?noteEntry():'')+moduleLink()+
  '<section class="deckTools"><input type="search" id="briefSearch" placeholder="搜原理、例子或易错点" aria-label="搜索干货" maxlength="120">'+btn('drawBrief','抽一张','btn primary')+'</section>'+
  '<p class="deckMeta" aria-live="polite"></p><button type="button" class="plain deckReset" hidden>显示全部</button><div class="briefList" id="securityHits" hidden></div><div class="briefList">'+c.topics.map((t,i)=>{
   const examples=c.examples.filter(x=>x.topicId===t.id)
@@ -2934,8 +3387,10 @@ function bindDeck(){
 }
 
 function subjectTabs(active){
- return '<div class="tabs">'+link(here('briefs'),'干货',active==='briefs'?'current':'')+link(id+params(),'按知识点',active==='topics'?'current':'')+
-  (c.graph?link(here('graph'),'知识图谱',active==='graph'?'current':''):'')+
+ return '<div class="tabs">'+link(here('briefs'),'干货',active==='briefs'?'current':'')+
+  (c.graph?link(id+'?map=all','知识图谱',active==='map'?'current':''):'')+
+  link(id+params(),'按知识点',active==='topics'?'current':'')+
+  (id==='db'&&courseLibrary.length?link('db/notes','笔记',active==='notes'?'current':''):'')+
   link(here('types')+params(),'按题型',active==='types'?'current':'')+'</div>'
 }
 function results(){
@@ -3007,13 +3462,14 @@ function labLinks(){
  return '<div class="actions labLinks">'+link('co/adder','一位全加器','btn ghost')+
   link('co/cpu-lab','指令执行实验','btn ghost')+'</div>'
 }
-function catalog(){
+function catalog(mapId){
  const n=doneCount(c.examples)
  const wrong=available.filter(x=>s.wrong[x.id])
  return crumbs()+'<h1>'+esc(c.title)+'</h1>'+moduleLink()+(id==='db'?'':scopeNote(c))+'<details class="basisInfo"><summary>课程说明与考核范围</summary>'+rich(general(c)?c.basis.replace(/^通用自测\s*·\s*非课堂笔记。?/,''):c.basis)+'</details>'+
- '<div class="actions quick">'+btn('papers','模拟试卷','btn primary')+link(here('wrong'),'错题 '+wrong.length,'btn')+link(here('sources'),'参考资料','btn ghost')+'</div><div class="columns catalogGrid"><section>'+
+ '<div class="actions quick">'+btn('papers','模拟试卷','btn primary')+link(here('wrong'),'错题 '+wrong.length,'btn')+link(here('sources'),'参考资料','btn ghost')+'</div>'+
+ '<div class="columns catalogGrid"><section>'+
  '<div class="search" role="search"><input id="keyword" aria-label="搜索考点、题型或例题题干" placeholder="搜考点、题型或例题题干" type="search" autocomplete="off" maxlength="120" value="'+esc(keyword)+'"><button type="button" class="plain" data-action="clear" '+(!keyword&&!arg&&!focusTag&&!sortMode?'disabled':'')+'>清除筛选</button></div>'+
- '<div id="results">'+results()+'</div></section><aside><nav class="chapters" aria-label="章节"></nav><div class="panel"><h2>练习进度</h2><div class="row"><span>已练例题</span><b>'+n+' / '+c.examples.length+'</b></div>'+bar(n,c.examples.length)+
+ '<div id="results">'+(mapId?subjectTabs('map')+'<section class="topicMap" aria-label="知识图谱"><div class="mapSlot">'+graphView(mapId)+'</div></section>':results())+'</div></section><aside><nav class="chapters" aria-label="章节"></nav><div class="panel"><h2>练习进度</h2><div class="row"><span>已练例题</span><b>'+n+' / '+c.examples.length+'</b></div>'+bar(n,c.examples.length)+
  '<div class="sideLinks">'+link(here('wrong'),'复习错题（'+wrong.length+'）','btn wide')+link(here('sources'),'本科参考源文档','minor')+'</div>'+(id==='co'?labLinks():'')+'</div><div class="panel" id="papers" tabindex="-1"><h2>模拟试卷</h2>'+scopeNote(c)+c.papers.map(x=>{
   const r=s.exam[x.id]
   const state=r?(r.end?'已交卷':'已答 '+x.questions.filter(q=>has(r.answers[q.id])).length+' / '+x.questions.length+' 题'):''
@@ -3084,7 +3540,7 @@ function lesson(){
  '<h2 id="pitfalls" tabindex="-1">易错点</h2>'+list(topic.pitfalls)+resumeReview+'<div class="source">来源　'+esc(topic.source)+'</div></section>'+
  '<aside class="panel" id="examples" tabindex="-1"><h2>关联例题练习</h2>'+
  (arr.length?'<div class="row small"><span>本节已练</span><b>'+done+' / '+arr.length+'</b></div>'+bar(done,arr.length)+compactExampleLinks(arr,'topic'):note('暂无关联例题'))+
-  (c.graph?atlasLinks(topic.id):'')+'<div class="sideLinks">'+(c.graph?link(here('graph/'+topic.id),'在知识图谱中定位','btn ghost wide'):'')+link(catalogPath(),'返回科目目录','minor')+'</div></aside></div>'
+  (c.graph?atlasLinks(topic.id):'')+'<div class="sideLinks">'+(c.graph?link(id+'?map='+topic.id,'查看知识点关联','btn ghost wide'):'')+link(catalogPath(),'返回科目目录','minor')+'</div></aside></div>'
 }
 let kg=null
 function topicMastery(tid){
@@ -3113,51 +3569,23 @@ function splitNodeTitle(text){
  return [text.slice(0,mid),text.slice(mid)]
 }
 function graphLayout(g){
- const pos=new Map(),w=920,h=692
- const offsets=[[-70,0],[107,-92],[-126,-109],[67,105],[-129,80],[130,-8]]
- const estW=label=>Math.max(...splitNodeTitle(label).map(s=>[...s].reduce((t,ch)=>t+(ch.charCodeAt(0)>127?16.5:9.5),0)))
- const labelBox=(n,p)=>{
-  const lines=splitNodeTitle(n.label),lw=estW(n.label),lh=lines.length===1?22:48
-  return {l:p.x+p.r+6,r:p.x+p.r+12+lw,t:p.y-lh/2,b:p.y+lh/2}
- }
- const labelsOk=()=>{
-  const boxes=g.nodes.map(n=>labelBox(n,pos.get(n.id)))
-  if(boxes.some(b=>b.r>w-8))return false
-  for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
-   const a=boxes[i],b=boxes[j]
-   if(a.r>b.l&&b.r>a.l&&a.b>b.t&&b.b>a.t)return false
-  }
-  return true
- }
- // Distribute each chapter around a hub, reserving separate lanes for labels.
- const groups=g.groups.map((group,i)=>{
-  const members=g.nodes.filter(n=>n.group===group.id)
-  const degree=n=>g.edges.filter(e=>e.from===n.id||e.to===n.id).length
-  members.sort((a,b)=>degree(b)-degree(a))
-  const cx=164+460*(i%2),cy=164+315*Math.floor(i/2)
-  members.forEach((n,j)=>{
-   const [dx,dy]=offsets[j]
-   pos.set(n.id,{x:cx+dx,y:cy+dy+(i%2?12:0),r:j?12:16,group:i})
+ // Leave a horizontal reading lane beside each dot. Give hubs the inner slots.
+ const pos=new Map()
+ const slots=[
+  [[272,170],[68,75],[85,236],[299,53],[295,308],[35,155]],
+  [[590,192],[803,111],[529,58],[788,264],[538,300],[801,185]],
+  [[260,474],[55,377],[112,598],[301,398],[335,539],[38,503]],
+  [[572,463],[796,366],[802,557],[535,611],[562,376],[805,469]]
+ ]
+ const degree=n=>g.edges.filter(e=>e.from===n.id||e.to===n.id).length
+ for(const [group,chapter] of g.groups.entries()){
+  const members=g.nodes.filter(n=>n.group===chapter.id).sort((a,b)=>degree(b)-degree(a))
+  members.forEach((n,i)=>{
+   const [x,y]=slots[group][i]
+   pos.set(n.id,{x,y,group,r:Math.min(22,17+degree(n))})
   })
-  return members.map(n=>n.id)
- })
- const better=(a,b)=>a[0]!==b[0]?a[0]<b[0]:a[1]!==b[1]?a[1]<b[1]:a[2]<b[2]-1e-6
- let best=atlasSpanningTree(g,pos),improved=true
- while(improved){
-  improved=false
-  for(const mids of groups){
-   for(let a=0;a<mids.length;a++)for(let b=a+1;b<mids.length;b++){
-    const u=mids[a],v=mids[b],pu=pos.get(u),pv=pos.get(v)
-    pos.set(u,pv);pos.set(v,pu)
-    if(labelsOk()){
-     const cand=atlasSpanningTree(g,pos)
-     if(better(cand.score,best.score)){best=cand;improved=true;continue}
-    }
-    pos.set(u,pu);pos.set(v,pv)
-   }
-  }
  }
- return {pos,w,h,overview:best.set}
+ return {pos,w:1040,h:660,overview:atlasSpanningTree(g,pos).set}
 }
 function atlasSegCross(a,b,c,d){
  if(a===c||a===d||b===c||b===d)return false
@@ -3213,17 +3641,39 @@ function atlasSpanningTree(g,pos){
  }
  return {set:treeSet,score:cur}
 }
-function edgePath(a,b){
- const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)
- const bend=dist>350?-.13:dy<0&&dist<150?-.23:.14
- return `M${a.x} ${a.y} Q${(a.x+b.x)/2-dy*bend} ${(a.y+b.y)/2+dx*bend} ${b.x} ${b.y}`
+// Score shallow curves against adjacent dots and their reading lanes.
+function networkCurve(a,b,pos,compact){
+ const offset=compact?19:0,dx=b.x-a.x,dy=b.y-a.y
+ const length=Math.hypot(dx,dy)||1
+ let best=Infinity,path
+ for(const bend of [.15,-.15,.28,-.28,.06,-.06,.42,-.42]){
+  const depth=bend*Math.min(length,350)
+  const cx=(a.x+b.x)/2-dy*depth/length,cy=(a.y+b.y)/2+dx*depth/length
+  let score=Math.abs(bend-.13)
+  for(let i=1;i<24;i++){
+   const t=i/24,u=1-t
+   const x=u*u*a.x+2*t*u*cx+t*t*b.x,y=u*u*a.y+2*t*u*cy+t*t*b.y
+   if(x<6||x>(compact?342:1034)||y<offset+6||(!compact&&y>654))score+=500
+   for(const p of pos.values()){
+    if(compact&&p.group!==a.group)continue
+    if(p!==a&&p!==b&&Math.hypot(p.x-x,p.y-y)<25)score+=40
+    if(compact?Math.abs(x-p.x)<68&&y>p.y+14&&y<p.y+64:x>p.x+20&&x<p.x+180&&Math.abs(y-p.y)<19)score+=2
+   }
+  }
+  if(score<best){
+   best=score
+   path=`M${a.x} ${a.y-offset} Q${cx} ${cy-offset} ${b.x} ${b.y-offset}`
+  }
+ }
+ return path
 }
 function atlasQuiz(x){
  if(!x)return ''
- return '<details class="atlasQuiz"><summary>随堂自测 · '+esc(x.type)+'</summary>'+rich(x.prompt)+(x.code?codeBlock(x.code):'')+
- (x.options||[]).map((v,i)=>'<div>'+String.fromCharCode(65+i)+' · '+esc(v)+'</div>').join('')+
+ const controls=isManual(x)?'<textarea aria-label="试答" placeholder="先写下你的思路…" rows="3"></textarea>':
+  (x.options||[]).map((v,i)=>`<label><input type="${x.kind==='multiple'?'checkbox':'radio'}" name="previewAnswer" value="${letter(i)}">${letter(i)} · ${esc(v)}</label>`).join('')
+ return '<div class="boardQuiz"><strong>'+esc(x.type)+' · 随堂自测</strong>'+rich(x.prompt)+(x.code?codeBlock(x.code):'')+controls+
  '<details><summary>查看答案与思路</summary>'+rich(x.answer)+list(x.steps,'ol')+'</details>'+
- link(here('q/'+x.id+'/topic'),'进入练习并记录结果 →','btn')+'</details>'
+ link(detailPath('q/'+x.id+'/topic'),'进入练习并记录结果 →','btn')+'</div>'
 }
 function atlasLinks(tid){
  const edges=c.graph.edges.filter(e=>e.from===tid||e.to===tid)
@@ -3239,9 +3689,10 @@ function graphDetailHtml(tid,pick){
   const learned=c.topics.filter(t=>s.seen[t.id]||c.examples.some(x=>x.topicId===t.id&&s.practice[x.id]?.done)).length
   const wrongTopics=c.topics.filter(t=>available.some(x=>x.topicId===t.id&&s.wrong[x.id])).length
   const mustCnt=c.topics.filter(t=>t.level==='must').length
-  return '<h2>图谱导览</h2><p class="small">点击左侧任意知识点节点，高亮其直接前置与延伸关系，并一键进入学习或刷题。</p>'+
+  const starts=c.topics.filter(t=>t.level==='must').slice(0,5)
+  return '<h2>知识点解读</h2><p class="small">选择左侧节点，查看原理、解题示范和易错点。点击连线可查看两点之间的关系。</p>'+
    '<div class="kgSummary"><div class="kgStat"><span>全部节点</span><b>'+total+'</b></div><div class="kgStat"><span>必考节点</span><b>'+mustCnt+'</b></div><div class="kgStat"><span>已学节点</span><b>'+learned+'</b></div><div class="kgStat"><span>含错题</span><b>'+wrongTopics+'</b></div></div>'+
-   '<p class="small">提示：支持拖拽平移画布、按钮缩放与按「必考 / 重点 / 有错题」快速筛选。</p>'
+   (starts.length?'<h3>必考知识点</h3>'+starts.map(t=>btn('kg-select',esc(t.title)+' ›','kgStart',t.id)).join(''):'')
  }
  const t=c.topics.find(x=>x.id===tid)
  if(!t)return ''
@@ -3256,50 +3707,132 @@ function graphDetailHtml(tid,pick){
  }
  return '<div class="kgDetailHead">'+levelBadge(t)+'<span class="tag stTag st-'+m.state+'">'+esc(m.label)+'</span></div>'+
   '<h2>'+esc(t.title)+'</h2><div class="small">'+esc(t.chapter)+'</div>'+
-  '<p class="kgDesc">'+esc(t.summary)+'</p>'+
+  '<div class="paneSwitch"><button type="button" data-pane="explain" aria-pressed="'+!pick+'">考点精讲</button><button type="button" data-pane="quiz" aria-pressed="'+!!pick+'">例题 '+m.exs.length+'</button><button type="button" data-pane="links" aria-pressed="false">关联 '+(prevEdges.length+nextEdges.length)+'</button></div>'+
+  '<div data-section="explain" '+(pick?'hidden':'')+'><p class="kgDesc">'+esc(t.summary)+'</p>'+briefBody(t)+
+  '<details class="kgSteps"><summary>方法与步骤</summary>'+list(t.points,'ol')+'</details>'+
+  '<details class="kgSteps"><summary>常见错误</summary>'+list(t.pitfalls)+'</details>'+
   '<div class="kgMetaRow small"><span>阅读状态：'+(m.seen?'已读':'未读')+'</span><span>例题进度：'+m.doneCnt+' / '+m.exs.length+'</span><span>错题数：'+m.wrongCnt+'</span></div>'+
   '<div class="actions">'+link(detailPath('topic/'+tid),'进入知识点学习','btn primary')+(targetEx?link(detailPath('q/'+targetEx.id+'/topic'),'做相关例题','btn'):'')+'</div>'+
-  link(here('briefs/'+tid),'看考前干货 →','minor')+atlasQuiz(targetEx)+
+  link(here('briefs/'+tid),'看考前干货 →','minor')+'</div>'+
+  '<div data-section="quiz" '+(pick?'':'hidden')+'><div class="boardChoices">'+m.exs.map((x,i)=>'<button type="button" data-example="'+esc(x.id)+'" aria-pressed="'+(targetEx===x)+'">第 '+(i+1)+' 题</button>').join('')+'</div><div class="boardPaper">'+atlasQuiz(targetEx)+'</div></div>'+
+  '<div data-section="links" hidden>'+
   (prevEdges.length?'<h3>前置与来源（'+prevEdges.length+'）</h3><div class="kgRelList">'+prevEdges.map(e=>relBtn(e.from,e)).join('')+'</div>':'')+
-  (nextEdges.length?'<h3>后续与关联（'+nextEdges.length+'）</h3><div class="kgRelList">'+nextEdges.map(e=>relBtn(e.to,e)).join('')+'</div>':'')
+  (nextEdges.length?'<h3>后续与关联（'+nextEdges.length+'）</h3><div class="kgRelList">'+nextEdges.map(e=>relBtn(e.to,e)).join('')+'</div>':'')+'</div>'
 }
-function graphView(){
+// Local SVG strokes, centred on each node. Related courses share the same symbols.
+const nodeGlyphs={
+ key:'M0 -3a4.5 4.5 0 1 1 -9 0a4.5 4.5 0 1 1 9 0M-1 0L7 8M3 4l3 -3M6 7l2 -2',
+ integrity:'M0 -9L7 -6V0Q7 5 0 9Q-7 5 -7 0V-6ZM-3 0L-1 2L3 -2',
+ algebra:'M-8 -7H8L2 0V6L-2 8V0Z',
+ division:'M-8 0H8M-1 -6H1V-4H-1ZM-1 4H1V6H-1Z',
+ null:'M7 0A7 7 0 1 1 -7 0A7 7 0 1 1 7 0M-7 7L7 -7',
+ join:'M2 0a5.5 5.5 0 1 1 -11 0a5.5 5.5 0 1 1 11 0M-2 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0',
+ group:'M7 -7H-7L0 0L-7 7H7',
+ subquery:'M4 -2a6 6 0 1 1 -12 0a6 6 0 1 1 12 0M3 3L8 8M-5 -2H1',
+ closure:'M-6 -3A7 7 0 1 1 -6 4M-7 -8V-2H-1M-2 1H2',
+ candidates:'M-8 -4H-1M-8 1H-3M-8 6H-4M0 3L3 6L9 -2',
+ normal:'M-8 7V2H-3V-3H2V-8H8',
+ decomp:'M-8 0H-3L4 -7H8M-3 0L4 7H8',
+ er:'M-3 -8H3V-3H-3ZM0 -3V1M-6 4V1H6V4M-8 4H-4V8H-8ZM4 4H8V8H4Z',
+ schedule:'M-6 -1H6V8H-6ZM-4 -1V-5A4 4 0 0 1 4 -5V-1M0 2V5',
+ recovery:'M-7 -2A7 7 0 1 1 -6 4M-8 -7V-1H-2M0 -4V0L3 2',
+ syllabus:'M0 -5Q-4 -8 -8 -6V6Q-4 4 0 7Q4 4 8 6V-6Q4 -8 0 -5V7',
+ machine:'M-8 -7H8V4H-8ZM0 4V8M-5 8H5',
+ isa:'M-6 -7L-2 -3L-6 1M0 4H7M-7 7H7',
+ addressing:'M-8 -7H8V7H-8ZM-8 -2H8M-2 -7V7',
+ risc:'M-8 -4H8L4 -8M8 4H-8L-4 8',
+ opcode:'M-8 -6V6M-4 -6V6M1 -6V6M4 -6V6M8 -6V6',
+ ram:'M-9 -5H9V5H-9ZM-5 -1V1M0 -1V1M5 -1V1M-5 5V8M0 5V8M5 5V8',
+ cache:'M0 -8L9 -4L0 0L-9 -4ZM-8 0L0 4L8 0M-8 4L0 8L8 4',
+ io:'M2 -9L-7 2H0L-2 9L7 -2H0Z',
+ control:'M-8 -5H8M-8 0H8M-8 5H8M-4 -7V-3M4 -2V2M-1 3V7',
+ async:'M-9 -3H-4V-7H3V-3H9M-9 6H0V2H6V6H9',
+ codes:'M-5 -6Q-8 -6 -8 0T-5 6Q-2 6 -2 0T-5 -6M2 -3L5 -6V6M2 6H8',
+ overflow:'M-7 -6H3V4M3 -6L-7 4M-6 8H7',
+ 'alu-flags':'M-6 8V-8Q-1 -10 2 -7L7 -8V1Q3 3 0 1L-6 0',
+ ieee:'M-9 -5H9V5H-9ZM-4 -5V5M1 -5V5',
+ float:'M-9 -4H-1M-5 -8V0M0 5H8M4 -7V-4',
+ cpu:'M-8 5A9 9 0 1 1 8 5ZM0 2L5 -4',
+ bus:'M-8 -5H8M-8 0H8M-8 5H8M-4 -7V-3M4 3V7',
+ mask:'M-7 -6H7V6H-7ZM-7 -6L7 6M7 -6L-7 6',
+ expand:'M-8 -2V-8H-2M2 -8H8V-2M8 2V8H2M-2 8H-8V2',
+ 'ram-rom':'M-8 -7H8V7H-8ZM0 -7V7M-4 -3V3M4 -3V3',
+ adder:'M-7 -4H7M0 -9V1M-7 7H7',
+ reg:'M-8 -7H8V-2H-8ZM-8 2H8V7H-8ZM-5 -5V-4M-5 4V5',
+ addr:'M0 9Q-7 2 -7 -2A7 7 0 1 1 7 -2Q7 2 0 9ZM2 -2A2 2 0 1 1 -2 -2A2 2 0 1 1 2 -2',
+ parity:'M-8 0L-2 6L8 -6',
+ chip:'M-6 -6H6V6H-6ZM-3 -9V-6M3 -9V-6M-3 6V9M3 6V9M-9 -3H-6M-9 3H-6M6 -3H9M6 3H9',
+ bank:'M-8 -6H-2V6H-8ZM2 -6H8V6H2Z',
+ layout:'M-7 -7H7V7H-7ZM-7 0H7M0 -7V7',
+ mov:'M-9 0H8M2 -6L8 0L2 6',
+ loop:'M-8 1V-5H7L3 -9M8 -1V5H-7L-3 9',
+ display:'M-8 -7H8V5H-8ZM-4 -3L-2 -1L-4 1M1 1H4M-4 8H4',
+ serial:'M-9 4H-6V-4H-1V4H5V-4H9',
+ pic:'M-7 7V-7H7M-7 0H4M-7 7H7M4 -4L7 -7L4 -10',
+ ppi:'M-8 -5H8V5H-8ZM-5 0H-4M0 0H1M5 0H6',
+ pit:'M7 1A7 7 0 1 1 -7 1A7 7 0 1 1 7 1M0 -2V1L3 3M-3 -9H3',
+ poll:'M-4 -5H4A5 5 0 1 1 4 5H-4A5 5 0 1 1 -4 -5ZM5 0A1.5 1.5 0 1 1 2 0A1.5 1.5 0 1 1 5 0'
+}
+function nodeSymbol(id){
+ const key=id.slice(id.indexOf('-')+1)
+ const alias={flag:'alu-flags',num:'codes',irq:'io'}
+ return nodeGlyphs[alias[key]||key]||nodeGlyphs.syllabus
+}
+function graphView(target){
  const g=c.graph
  if(!g)return crumbs()+note('本科目暂未配置知识图谱。')
- const {pos,w,h,overview}=graphLayout(g)
- const selected=pos.has(arg)?arg:null
- kg={selected,filter:'all',query:'',pos,base:{x:0,y:0,w,h},vb:{x:0,y:0,w,h},zoom:1}
+ const layout=graphLayout(g)
+ const {pos,overview}=layout
+ const compact=matchMedia('(max-width: 760px)').matches
+ let {w,h}=layout
+ const counts=[]
+ if(compact){
+  w=348
+  for(const [group,chapter] of g.groups.entries()){
+   const members=g.nodes.filter(n=>n.group===chapter.id).sort((a,b)=>a.row-b.row)
+   counts.push(members.length)
+   members.forEach((n,i)=>pos.set(n.id,{x:i%2?260:88,y:45+Math.floor(i/2)*101,r:14,group}))
+  }
+  h=110
+ }
+ const selected=pos.has(target)?target:null
+ kg={selected,filter:'all',query:'',pos,counts,page:compact?pos.get(selected)?.group??0:null}
  kg.overview=overview||atlasSpanningTree(g,pos).set
  const name=key=>g.nodes.find(n=>n.id===key).label
  const paths=g.edges.map((e,i)=>{
-  const d=edgePath(pos.get(e.from),pos.get(e.to))
+  const a=pos.get(e.from),b=pos.get(e.to)
+  const d=compact&&a.group!==b.group?'':networkCurve(a,b,pos,compact)
   return `<g class="atlasCable" data-route="${i}" role="button" tabindex="0" aria-label="${esc(name(e.from)+' → '+name(e.to)+'，'+e.label)}">
    <path class="atlasHit" d="${d}"/><path class="kgEdge rel-${e.rel}" data-from="${esc(e.from)}" data-to="${esc(e.to)}" d="${d}"/></g>`
  }).join('')
- const glyphs=['M-7 -5L0 -9L7 -5V5L0 9L-7 5Z M-7 -5L0 0L7 -5M0 0V9','M-8 -6H8V6H-8Z M-4 -2V2M0 -2V2M4 -2V2','M-8 0H8M-4 -4V4M4 -5H8M4 5H8','M-9 4H-5V-5H3V4H9']
  const nodes=g.nodes.map(n=>{
-  const {x,y,r,group}=pos.get(n.id),t=c.topics.find(t=>t.id===n.id),m=topicMastery(n.id)
-  const lines=splitNodeTitle(n.label)
+  const {x,y,group}=pos.get(n.id),t=c.topics.find(t=>t.id===n.id),m=topicMastery(n.id)
+  const half=compact?70:102
+  const lines=compact&&n.label.length>8&&n.label.length<=10?[n.label.slice(0,5),n.label.slice(5)]:splitNodeTitle(n.label)
+  const r=compact?16:pos.get(n.id).r
+  const dot=compact?-19:0
   return `<g transform="translate(${x} ${y})" class="kgNode atlas${group}" data-node="${esc(n.id)}" data-group="${group}" data-level="${topicLevel(t)}" data-state="${m.state}" tabindex="0" role="button" aria-label="${esc(t.title+'，'+m.label)}">
-   <rect class="atlasTarget" x="-25" y="-29" width="207" height="58" rx="14"/>
-   <circle class="orbit" r="${r+6}"/><circle class="atlasCore" r="${r}"/>
-   <path class="atlasPins" d="M-5 -22V-18M5 -22V-18M-5 18V22M5 18V22M-22 -5H-18M-22 5H-18"/>
-   <path class="atlasGlyph" d="${glyphs[group]}" transform="scale(${r/16})"/>
-   ${lines.map((line,i)=>`<text x="${r+9}" y="${(lines.length===1?5:-7)+i*25}">${esc(line)}</text>`).join('')}</g>`
+   <rect class="atlasTarget atlasCore" x="${compact?-half:-23}" y="${compact?-38:-28}" width="${compact?2*half:218}" height="${compact?83:56}" rx="20"/>
+   <circle class="pearlAura" cy="${dot}" r="${r+4}"/>
+   <circle class="pearl" cy="${dot}" r="${r}"/>
+   <path class="nodeSymbol" aria-hidden="true" transform="translate(0 ${dot}) scale(${r/15})" d="${nodeSymbol(n.id)}"/>
+   ${lines.map((line,i)=>`<text class="unitName" x="${compact?0:r+8}" text-anchor="${compact?'middle':'start'}" y="${compact?(lines.length===1?19:13+i*25):(lines.length===1?6:-7+i*26)}">${esc(line)}</text>`).join('')}</g>`
  }).join('')
  const groups=g.groups.map((gr,i)=>`<button class="atlas${i}" type="button" data-cluster="${i}" aria-pressed="false"><i></i>${esc(gr.label)}</button>`).join('')
- return crumbs('知识图谱')+subjectTabs('graph')+
- `<section class="atlas"><div class="atlasHead"><h1>知识图谱</h1><span class="small">${g.nodes.length} 节点 · ${g.edges.length} 关系</span>
+ return `<section class="atlas"><div class="atlasHead"><span class="small">${g.nodes.length} 节点 · ${g.edges.length} 关系</span>
  <input id="atlasFind" type="search" placeholder="搜索知识点或题干" aria-label="搜索知识点或题干">
  ${[['all','全部'],['must','必考'],['key','重点'],['wrong','有错题']].map(([v,l])=>btn('kg-filter',l,'kgChip',v)).join('')}
  <button id="atlasDraw" class="btn">抽一道题</button></div>
- <div class="atlasBar"><b>${esc(id.toUpperCase())} / ${String(g.nodes.length).padStart(2,'0')}</b><span id="atlasHint">点击节点学习 · 点击连线查看关系</span><button id="atlasAll" type="button" aria-pressed="false">全部连线</button></div>
+ <div class="atlasBar">${compact?`<button type="button" class="mapPrev" aria-label="上一章">‹</button>
+ <select class="atlasJump" aria-label="跳转到图谱章节">${g.groups.map((gr,i)=>'<option value="'+i+'">'+(i+1)+'/'+g.groups.length+' · '+esc(gr.label)+'</option>').join('')}</select>
+ <button type="button" class="mapNext" aria-label="下一章">›</button>`:'<div class="atlasKey">'+groups+'</div>'}
+ <span id="atlasHint">点击节点学习 · 点击连线查看关系</span>${compact?'':'<button id="atlasAll" type="button" aria-pressed="false">全部连线</button>'}</div>
  <div id="atlasResults" aria-live="polite"></div>
  <div class="atlasBody"><div class="atlasMap" id="kgWrap">
- <div class="atlasScroll"><svg id="kgSvg" class="kgSvg" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(c.title)}知识点关系图">${paths}${nodes}</svg></div>
- <div class="atlasTools">${btn('kg-zoom-out','缩小','plain')}<span id="kgZoomLabel"></span>${btn('kg-zoom-in','放大','plain')}${btn('kg-reset','重置','plain')}</div>
- <div class="atlasKey">${groups}</div></div>
- <aside id="kgDetail" tabindex="-1" aria-live="polite"></aside></div></section>`
+ ${compact?'':'<div class="boardTitle"><b>'+g.nodes.length+' 个知识点　·　'+g.edges.length+' 条关系</b><span>点选知识点查看解读　·　点击连线查看关系</span></div>'}
+ <div class="atlasScroll"><svg id="kgSvg" class="kgSvg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 ${w} ${h}" role="group" tabindex="0" aria-label="${esc(c.title)}知识点关系图，方向键移动，加减键缩放，按 0 复位"><defs><marker id="signalArrow" markerWidth="9" markerHeight="9" refX="25" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z"/></marker></defs><g class="atlasScene">${paths}${nodes}</g></svg></div>
+ ${compact?'<div class="mapFoot"><span aria-live="polite" class="mapCount"></span><button id="atlasAll" type="button" aria-pressed="false">全部连线</button></div>':''}</div>
+ <aside id="kgDetail" aria-label="知识点解读" tabindex="-1" aria-live="polite"></aside><button class="mapShade" aria-label="关闭解读" type="button" tabindex="-1"></button></div></section>`
 }
 function atlasVisible(t){
  const f=kg.filter,qry=kg.query
@@ -3315,23 +3848,26 @@ function atlasSearch(){
   const e=c.graph.edges[Number(el.dataset.route)]
   const visible=kg.selected?e.from===kg.selected||e.to===kg.selected:
    (kg.allLines||kg.overview.has(e))&&ids.has(e.from)&&ids.has(e.to)
-  el.classList.toggle('is-hidden',!visible)
+  const onPage=kg.page===null||[e.from,e.to].every(key=>kg.pos.get(key).group===kg.page)
+  el.classList.toggle('is-hidden',!onPage||!visible)
  })
  results.innerHTML=kg.query||kg.filter!=='all'?matches.length?matches.map(t=>btn('kg-select',esc(t.title),'btn',t.id)).join(''):'没有匹配的知识点，请更换关键词或筛选条件。':''
  $('#atlasDraw').disabled=!c.examples.some(x=>matches.some(t=>t.id===x.topicId))
  document.querySelectorAll('[data-cluster]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cluster===kg.filter)))
 }
 function atlasBind(svg){
- applyGraphViewBox()
+ $('.mapShade').addEventListener('click',()=>$('.atlasClose')?.click())
+ $('#kgDetail').addEventListener('keydown',e=>{
+  if(e.key==='Escape')$('.atlasClose')?.click()
+ })
  $('#atlasAll').addEventListener('click',()=>{
   kg.allLines=kg.selected?true:!kg.allLines
   kg.selected=null
   applyGraphHighlight()
  })
- main.querySelector('[data-action="kg-reset"]').addEventListener('click',()=>{kg.allLines=false})
  const follow=e=>{
   const cable=e.target.closest('.atlasCable')
-  if(!cable||svg.dataset.dragged==='1'||(e.type==='keydown'&&!['Enter',' '].includes(e.key)))return
+  if(!cable||(e.type==='keydown'&&!['Enter',' '].includes(e.key)))return
   e.preventDefault()
   e.stopImmediatePropagation()
   const edge=c.graph.edges[Number(cable.dataset.route)]
@@ -3345,11 +3881,24 @@ function atlasBind(svg){
  svg.addEventListener('click',follow)
  svg.addEventListener('keydown',follow)
  $('#kgDetail').addEventListener('click',e=>{
+  const panel=e.currentTarget
+  const tab=e.target.closest('[data-pane]')
+  if(tab){
+   for(const button of panel.querySelectorAll('[data-pane]'))button.setAttribute('aria-pressed',String(button===tab))
+   for(const section of panel.querySelectorAll('[data-section]'))section.hidden=section.dataset.section!==tab.dataset.pane
+   return
+  }
+  const chosen=e.target.closest('[data-example]')
+  if(chosen){
+   for(const button of panel.querySelectorAll('[data-example]'))button.setAttribute('aria-pressed',String(button===chosen))
+   panel.querySelector('.boardPaper').innerHTML=atlasQuiz(c.examples.find(x=>x.id===chosen.dataset.example))
+   return
+  }
   if(!e.target.closest('.atlasClose'))return
   const node=svg.querySelector('.is-selected')
   kg.selected=null
   applyGraphHighlight()
-  node?.focus()
+  node?.focus({preventScroll:true})
  })
  const field=$('#atlasFind')
  field.addEventListener('input',()=>{
@@ -3371,33 +3920,30 @@ function atlasBind(svg){
    const pick=pool[Math.floor(Math.random()*pool.length)]
    kg.selected=pick.topicId
    applyGraphHighlight(pick)
-   const quiz=$('#kgDetail .atlasQuiz')
-   quiz.open=true
-   quiz.querySelector('summary').focus()
+   $('#kgDetail [data-pane="quiz"]').focus({preventScroll:true})
   }
  })
- svg.addEventListener('focusin',e=>{
-  if(e.target.dataset.node&&kg.zoom>1)atlasCenter(e.target.dataset.node)
- })
-}
-function atlasCenter(tid){
- const p=kg.pos.get(tid)
- kg.vb.x=p.x-kg.vb.w/2
- kg.vb.y=p.y-kg.vb.h/2
- applyGraphViewBox()
 }
 
-function applyGraphViewBox(){
- const svg=$('#kgSvg')
- if(!svg||!kg)return
- svg.setAttribute('viewBox',kg.vb.x.toFixed(1)+' '+kg.vb.y.toFixed(1)+' '+kg.vb.w.toFixed(1)+' '+kg.vb.h.toFixed(1))
- const lbl=$('#kgZoomLabel')
- if(lbl)lbl.textContent=Math.round(kg.zoom*100)+'%'
-}
 function applyGraphHighlight(pick){
  const svg=$('#kgSvg')
  if(!svg||!kg||!c?.graph)return
  const sel=kg.selected,flt=kg.filter
+ if(kg.page!==null){
+  const page=kg.pos.get(sel)?.group??kg.page
+  if(kg.renderedPage!==page){
+   kg.page=kg.renderedPage=page
+   const count=kg.counts[page]
+   svg.setAttribute('viewBox','0 0 348 '+(Math.ceil(count/2)*101+10))
+   for(const node of svg.querySelectorAll('.kgNode'))node.classList.toggle('offPage',Number(node.dataset.group)!==page)
+   $('.atlasJump').value=String(page)
+   $('.mapPrev').disabled=page===0
+   $('.mapNext').disabled=page===kg.counts.length-1
+   $('.mapCount').textContent='本章 '+count+' 个知识点'
+   kg.resetScene()
+   $('.atlasScroll').scrollTop=0
+  }
+ }
  const neighbors=new Set()
  if(sel){
   neighbors.add(sel)
@@ -3423,67 +3969,134 @@ function applyGraphHighlight(pick){
  main.querySelectorAll('.kgChip').forEach(b=>b.classList.toggle('selected',b.dataset.value===flt))
  const panel=$('#kgDetail')
  atlasSearch()
- panel.hidden=!sel
+ panel.classList.toggle('is-guide',!sel)
  svg.querySelector('.tracing')?.classList.remove('tracing')
  $('#atlasHint').textContent=sel?c.graph.nodes.find(n=>n.id===sel).label+' · '+(neighbors.size-1)+' 个相邻节点':'点击节点学习 · 点击连线查看关系'
- panel.innerHTML=sel?'<button class="atlasClose" type="button">收起详情 ×</button>'+graphDetailHtml(sel,pick):''
+ panel.innerHTML=(sel?'<div class="kgSideTitle">知识点解读<button class="atlasClose" type="button">返回图谱 ×</button></div>':'')+graphDetailHtml(sel,pick)
  panel.scrollTop=0
- if(sel&&kg.zoom>1)atlasCenter(sel)
  if(sel){
   const node=svg.querySelector('.is-selected')
   const wrap=$('.atlasScroll')
   const box=node.getBoundingClientRect(),bounds=wrap.getBoundingClientRect()
   wrap.scrollBy(box.left+box.width/2-bounds.left-bounds.width/2,box.top+box.height/2-bounds.top-bounds.height/2)
-  if(innerWidth<=1100)panel.scrollIntoView({block:'start'})
+  if(innerWidth<960)panel.querySelector('.atlasClose').focus({preventScroll:true})
  }
 }
-function zoomGraph(factor){
- if(!kg)return
- const nextZoom=Math.min(4,Math.max(0.55,kg.zoom*factor))
- const cx=kg.vb.x+kg.vb.w/2,cy=kg.vb.y+kg.vb.h/2
- kg.zoom=nextZoom
- kg.vb.w=kg.base.w/nextZoom
- kg.vb.h=kg.base.h/nextZoom
- kg.vb.x=cx-kg.vb.w/2
- kg.vb.y=cy-kg.vb.h/2
- if(kg.selected)return atlasCenter(kg.selected)
- applyGraphViewBox()
-}
-function bindGraph(){
- const svg=$('#kgSvg')
- if(!svg||!kg)return
- applyGraphHighlight()
- atlasBind(svg)
- let dragging=false,moved=false,startX=0,startY=0,origX=0,origY=0,pid=null
+function graphGestures(svg){
+ const scene=svg.querySelector('.atlasScene')
+ let z=1,x=0,y=0,start=null,blocked=false,lastTap=0
+ const limit=(v,s)=>Math.max(.25-s,Math.min(.75,v))
+ function draw(){
+  const {width,height}=svg.viewBox.baseVal
+  scene.setAttribute('transform',`translate(${x*width} ${y*height}) scale(${z})`)
+ }
+ function reset(){z=1;x=y=0;draw()}
+ function point(a,b=a){
+  const r=svg.getBoundingClientRect()
+  return {u:((a.clientX+b.clientX)/2-r.left)/r.width,v:((a.clientY+b.clientY)/2-r.top)/r.height,
+   d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+ }
+ function move(from,to,factor){
+  const next=Math.max(.65,Math.min(3.5,z*factor))
+  x=limit(to.u-(from.u-x)*next/z,next)
+  y=limit(to.v-(from.v-y)*next/z,next)
+  z=next
+  draw()
+ }
+ svg.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey||!e.deltaY)return
+  const p=point(e),delta=e.deltaY*(e.deltaMode?16:1)
+  if((z===.65&&delta>0)||(z===3.5&&delta<0))return
+  e.preventDefault()
+  move(p,p,Math.exp(-Math.max(-180,Math.min(180,delta))*.0018))
+ },{passive:false})
  svg.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='touch'&&innerWidth<=860||e.button&&e.button!==0)return
-  delete svg.dataset.dragged;dragging=true;moved=false;pid=e.pointerId
-  startX=e.clientX;startY=e.clientY
-  origX=kg.vb.x;origY=kg.vb.y
-  svg.classList.add('dragging')
+  blocked=false
+  if(e.pointerType==='touch'||e.button!==0)return
+  start=point(e)
  })
  svg.addEventListener('pointermove',e=>{
-  if(!dragging||e.pointerId!==pid)return
-  const dx=e.clientX-startX,dy=e.clientY-startY
-  if(!moved&&Math.hypot(dx,dy)>5){moved=true;try{svg.setPointerCapture(pid)}catch{}}
-  if(!moved)return
-  const rect=svg.getBoundingClientRect()
-  if(!rect.width||!rect.height)return
-  kg.vb.x=origX-dx/svg.getScreenCTM().a
-  kg.vb.y=origY-dy/svg.getScreenCTM().d
-  applyGraphViewBox()
+  if(!start||e.pointerType==='touch'||!(e.buttons&1))return
+  const p=point(e)
+  if(!blocked&&Math.hypot((p.u-start.u)*svg.clientWidth,(p.v-start.v)*svg.clientHeight)<5)return
+  blocked=true
+  svg.setPointerCapture(e.pointerId)
+  svg.classList.add('dragging')
+  move(start,p,1)
+  start=p
  })
- const endDrag=e=>{
-  if(!dragging||e.pointerId!==pid)return
-  dragging=false
-  svg.classList.remove('dragging')
-  try{svg.releasePointerCapture(pid)}catch{}
-  if(moved)svg.dataset.dragged='1'
- }
- svg.addEventListener('pointerup',endDrag)
- svg.addEventListener('pointercancel',endDrag)
+ const stop=()=>{start=null;svg.classList.remove('dragging')}
+ svg.addEventListener('pointerup',stop)
+ svg.addEventListener('pointercancel',stop)
  svg.addEventListener('click',e=>{
-  if(svg.dataset.dragged==='1'){delete svg.dataset.dragged;return}
+  if(blocked&&e.detail){e.stopImmediatePropagation();blocked=false}
+ },true)
+ const blank=e=>!e.target.closest('.kgNode,.atlasCable')
+ svg.addEventListener('dblclick',e=>{if(blank(e))reset()})
+ let touch=null
+ function track(e){
+  const [a,b]=e.touches
+  touch=a?point(a,b):null
+  if(b){blocked=true;e.preventDefault()}
+ }
+ svg.addEventListener('touchstart',track,{passive:false})
+ svg.addEventListener('touchmove',e=>{
+  if(!touch||(!touch.d&&z===1))return
+  const p=point(e.touches[0],e.touches[1])
+  if(e.cancelable)e.preventDefault()
+  blocked=true
+  move(touch,p,touch.d?p.d/touch.d:1)
+  touch=p
+ },{passive:false})
+ svg.addEventListener('touchend',e=>{
+  if(!blocked&&blank(e)&&!e.touches.length){
+   if(e.timeStamp-lastTap<320&&lastTap)reset()
+   lastTap=e.timeStamp
+  }
+  track(e)
+ })
+ svg.addEventListener('touchcancel',()=>{touch=null})
+ svg.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return
+  const center={u:.5,v:.5}
+  const arrows={ArrowLeft:[.08,0],ArrowRight:[-.08,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}
+  if(e.key==='0'||e.key==='Escape')reset()
+  else if(['+','=','-'].includes(e.key))move(center,center,e.key==='-'?1/1.2:1.2)
+  else if(Object.hasOwn(arrows,e.key)){
+   const [dx,dy]=arrows[e.key]
+   move(center,{u:.5+dx,v:.5+dy},1)
+  }else return
+  e.preventDefault()
+ })
+ return {draw,reset}
+}
+function bindGraph(){
+ const mq=matchMedia('(max-width: 760px)')
+ const resize=()=>{
+  disposeLab()
+  $('.mapSlot').innerHTML=graphView(kg.selected)
+  bindGraph()
+ }
+ mq.addEventListener('change',resize)
+ const svg=$('#kgSvg')
+ if(!svg||!kg)return
+ const gestures=graphGestures(svg)
+ if(mq.matches){
+  kg.resetScene=gestures.reset
+  const go=page=>{
+   if(page<0||page>=kg.counts.length)return
+   kg.page=page
+   kg.selected=null
+   applyGraphHighlight()
+  }
+  $('.atlasJump').addEventListener('change',e=>go(Number(e.target.value)))
+  $('.mapPrev').addEventListener('click',()=>go(kg.page-1))
+  $('.mapNext').addEventListener('click',()=>go(kg.page+1))
+ }
+ disposeLab=()=>mq.removeEventListener('change',resize)
+ applyGraphHighlight()
+ atlasBind(svg)
+ svg.addEventListener('click',e=>{
   const node=e.target.closest('.kgNode')
   kg.selected=node?node.dataset.node:null
   applyGraphHighlight()
@@ -3676,6 +4289,13 @@ function render(){
  route=path.split('/')
  ;[id,mode,arg]=route
  const fields=new URLSearchParams(query)
+ if(mode==='graph'&&Object.hasOwn(courses,id)){
+  if(arg)fields.set('map',arg)
+  route=[id]
+  mode=arg=undefined
+  history.replaceState(null,'','#/'+id+(fields.size?'?'+fields:''))
+ }
+ const mapId=!mode&&Object.hasOwn(courses,id)&&courses[id].graph&&(fields.get('map')==='all'?'all':courses[id].graph.nodes.find(n=>n.id===fields.get('map'))?.id)
  keyword=(fields.get('q')||'').slice(0,120)
  const rawLevel=fields.get('level')||fields.get('tag')
  focusTag=['must','key','base'].includes(rawLevel)?rawLevel:''
@@ -3701,6 +4321,7 @@ function render(){
    '<p class="small">8 位教学模型 · 逐步观察数据流与标志位。每一步表示逻辑变化，不代表一个时钟周期。</p>'+
    '<div id="cpuRoot"></div><div class="actions">'+link('co/topic/co-isa','回看指令集与寻址','btn ghost')+
    link('co/adder','一位全加器','btn ghost')+'</div>'
+  else if(id==='db'&&mode==='notes')html=noteView()
   else if(id==='db'&&mode==='security')html=securityLesson()
   else if(mode==='briefs')html=deck()
   else if(mode==='topic'&&topic)html=lesson()
@@ -3710,9 +4331,8 @@ function render(){
   }
   else if(mode==='paper'&&p)html=paper()
   else if(mode==='wrong')html=wrongs()
-  else if(mode==='graph')html=graphView()
   else if(mode==='sources')html=sourcesPage()
-  if(!html)html=(!mode||mode==='types')?catalog():crumbs()+note('此内容暂不可用。')+link(id,'返回目录','btn')
+  if(!html)html=(!mode||mode==='types')?catalog(mapId):crumbs()+note('此内容暂不可用。')+link(id,'返回目录','btn')
   else if(mode!=='sources'&&validPath(route.join('/'))){s.last=route.join('/');if(mode==='topic'||mode==='q')lastStudy=id;save()}
  }
  main.innerHTML=html
@@ -3733,8 +4353,10 @@ function render(){
  main.focus({preventScroll:true})
  window.scrollTo(0,$('#keyword')?listPositions.get(catalogPath())||0:0)
  setupUI()
+ if(kg)$('#results .tabs').scrollIntoView({block:'start'})
  if($('#briefSearch'))bindDeck()
  if($('#securityPick'))bindSecurity()
+ if($('#paperFind'))bindNotes()
  fillChapters()
 }
 function confirmAction(title,body,button,action,cancel='取消'){
@@ -3872,11 +4494,6 @@ main.addEventListener('click',e=>{
    break
   case 'kg-select':
    if(kg){kg.selected=e.target.closest('button').dataset.value||null;applyGraphHighlight()}
-   break
-  case 'kg-zoom-in':zoomGraph(1.22);break
-  case 'kg-zoom-out':zoomGraph(1/1.22);break
-  case 'kg-reset':
-   if(kg){kg.zoom=1;kg.vb={...kg.base};kg.selected=null;kg.query='';kg.filter='all';$('#atlasFind').value='';applyGraphViewBox();applyGraphHighlight()}
    break
   case 'start':begin();break
   case 'restart':{
