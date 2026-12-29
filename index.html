@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-B5H5+IV2yNoGizt8UQHplGbx+5xwnR+swqYeeC1eSnE='; style-src 'sha256-hkWz0nob8GU51KAhTILbovIHmiuxfbPKxv7RNJEZExo='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-6RaO7ihjruSU35XBXW1p1to12YMybu1o/vTJgDQ1XD8='; style-src 'sha256-XXBIi/Pb04OpP/lYt4L6EpeG9KN/vGpRzmbEu8bLjrc='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>期末复习站</title>
 <style>/* ============================================================================
@@ -2431,6 +2431,41 @@ dialog.paperLight{position:fixed;inset:0;width:96vw;max-width:96vw;height:92dvh;
  .lessonPage,.lessonPage [data-section],.lessonDesk [data-reading]{animation:lessonReveal .19s ease-out}
  @keyframes lessonReveal{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
 }
+
+/* Database note branches share the map reader and splitter. */
+.noteModes{display:flex;gap:4px;background:var(--frost-strong);border-radius:15px;padding:4px;margin:0 0 10px;width:fit-content;max-width:100%}
+.noteModes button{font-size:14px;border-radius:12px;padding:8px 14px;color:var(--water-ink)}
+.noteModes [aria-pressed=true]{background:var(--accent-link);color:var(--surface)}
+.topicMap .atlas.readingNotes :is(.atlasHead,.atlasBar,#atlasResults,.boardTitle,.atlasScroll,.mapFoot){display:none}
+.topicMap .atlas.readingNotes .atlasMap{grid-row:1/5;border-radius:18px;height:auto;max-height:none;overflow:hidden}
+.noteTree{padding:14px;min-width:0;background:radial-gradient(var(--inner) 1px,transparent 1.2px) 0 0/18px 18px;max-height:clamp(480px,68dvh,780px);overflow:auto}
+.treeTools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.treeTools :is(select,input){flex:1 1 205px;min-width:0;width:100%;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;border:1px solid var(--line-strong);border-radius:12px;padding:9px;height:44px}
+.treeBranches strong{display:block;color:var(--accent-link);font-size:15px;padding-left:4px}
+.treeRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(162px,100%),1fr));gap:9px 0;padding:10px 0 12px;margin:0 0 10px 10px;border-left:2px solid var(--accent-border)}
+.treeRow button,.treeHits button{position:relative;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.5;text-align:left;padding:9px 10px;overflow-wrap:anywhere}
+.treeRow button{margin-left:14px;padding-left:23px}
+.treeRow button::before{content:"";position:absolute;width:15px;height:2px;background:var(--accent-border);top:50%;left:-16px}
+.treeRow button::after{content:"";position:absolute;width:8px;height:8px;left:8px;top:calc(50% - 4px);border-radius:50%;background:var(--accent-link)}
+.treeRow.leaves button::after{background:#0caa87}
+.treeRow button:is(:hover,[aria-current=true]),.treeHits button:hover{background:var(--accent-soft);border-color:var(--accent-link);color:var(--accent-link)}
+.treeHits:not(:empty){display:grid;gap:6px}
+.treeHits:not(:empty)+.treeBranches{display:none}
+.treeHits small{display:block;color:var(--accent-link)}
+.topicMap #kgDetail .mapPaper{padding:14px 0 24px;background:transparent;border:0;font-size:16px;line-height:1.8}
+.topicMap #kgDetail .mapPaper h3{font-size:17px;margin:15px 0 8px}
+.mapPaper img{max-width:100%;height:auto}
+@media(min-width:960px){.noteTree{height:clamp(480px,68dvh,780px)}}
+@media(max-width:959px){
+ .noteTree{max-height:48dvh;padding:10px}
+ .treeRow{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:2px}
+ .treeTools{position:sticky;top:-10px;z-index:1;background:var(--frost-strong);padding-block:6px}
+ .topicMap #kgDetail .paneSwitch button{min-width:0;font-size:13px;padding-inline:2px}
+}
+.notePaths{display:flex;gap:6px;flex-wrap:wrap}
+.notePaths button{border-radius:10px;color:var(--accent-link);font-size:13px;background:var(--accent-soft);padding:6px 10px}
+#atlasResults .treeHits{flex:1 0 100%;max-height:190px;overflow:auto;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+@media(max-width:760px){.topicMap .atlas #atlasResults:has(.treeHits){max-height:184px;flex-wrap:wrap;overflow:auto}}
 </style>
 </head>
 <body>
@@ -3242,17 +3277,7 @@ const courseLibrary=[["期末总复习",[["复习提纲",[["item","数据库概�
 function noteEntry(){
  return courseLibrary.length?link('db/notes','语雀笔记 · '+courseLibrary.length+' 篇  →','noteEntry'):''
 }
-function noteView(){
- const doc=Number(arg)||0,chapter=Number(route[3])||0
- const book=courseLibrary[doc]
- if(!book?.[1][chapter])return ''
- const [title,sections]=book,[heading,blocks]=sections[chapter]
- const path=(i,j=0)=>'db/notes/'+i+'/'+j
- const topics=['db-key','db-key','db-integrity','db-integrity','db-join','db-group','db-subquery','db-schedule','db-recovery','db-normal','db-schedule']
- let tid=topics[doc]
- for(const [term,key] of [['空值','null'],['分组','group'],['连接','join'],['子查询','subquery'],['闭包','closure'],['候选','candidates'],['分解','decomp'],['恢复','recovery']])if(heading.includes(term))tid='db-'+key
- const pager=(i,j,label)=>i<0||i>=courseLibrary.length?'':link(path(i,j),label,'btn')
- const renderBlock=([kind,v],i)=>{
+function renderNoteBlock([kind,v],i,heading){
   if(kind==='code')return codeBlock(v)
   if(kind==='image'||kind==='board'){
    const src=/^figures\/[a-f0-9]{32}\.(png|jpg|webp|gif)$/.test(v)?v:'data:image/png;base64,'+v
@@ -3264,12 +3289,22 @@ function noteView(){
   if(kind==='file')return '<p class="small">原文附件 · '+esc(v)+'（未打包）</p>'
   return '<p class="paper-'+kind+'">'+esc(v)+'</p>'
  }
+function noteView(){
+ const doc=Number(arg)||0,chapter=Number(route[3])||0
+ const book=courseLibrary[doc]
+ if(!book?.[1][chapter])return ''
+ const [title,sections]=book,[heading,blocks]=sections[chapter]
+ const path=(i,j=0)=>'db/notes/'+i+'/'+j
+ const topics=['db-key','db-key','db-integrity','db-integrity','db-join','db-group','db-subquery','db-schedule','db-recovery','db-normal','db-schedule']
+ let tid=topics[doc]
+ for(const [term,key] of [['空值','null'],['分组','group'],['连接','join'],['子查询','subquery'],['闭包','closure'],['候选','candidates'],['分解','decomp'],['恢复','recovery']])if(heading.includes(term))tid='db-'+key
+ const pager=(i,j,label)=>i<0||i>=courseLibrary.length?'':link(path(i,j),label,'btn')
  const nav=courseLibrary.map(([t,parts],i)=>'<details '+(doc===i?'open':'')+'><summary>'+esc(t)+'</summary>'+parts.map(([h],j)=>link(path(i,j),esc(h),doc===i&&chapter===j?'chosen':'')).join('')+'</details>').join('')
  return crumbs('语雀笔记')+subjectTabs('notes')+
  `<div class="paperLayout"><aside class="paperNav"><input type="search" id="paperFind" placeholder="搜索 11 篇笔记与代码" aria-label="搜索语雀全文"><div id="paperMatches" aria-live="polite"></div><details class="paperIndex"><summary>目录 · ${esc(title)}</summary><nav>${nav}</nav></details></aside>
  <article class="paperBody"><div class="paperTop">${esc(title)}　${chapter+1} / ${sections.length}</div>
- <h1>${esc(heading)}</h1><div class="paperLinks">${link('db?map='+tid,'关联图谱')}${link('db/topic/'+tid,'知识点与例题')}${doc===8?link('db/security','安全专项 32 题'):''}</div>
- ${blocks.map(renderBlock).join('')}
+ <h1>${esc(heading)}</h1><div class="paperLinks">${link('db?map=all&note='+doc+'.'+chapter,'本节图谱')}${link('db/topic/'+tid,'知识点与例题')}${doc===8?link('db/security','安全专项 32 题'):''}</div>
+ ${blocks.map((b,i)=>renderNoteBlock(b,i,heading)).join('')}
  <footer>${chapter?pager(doc,chapter-1,'← 上一节'):pager(doc-1,courseLibrary[doc-1]?.[1].length-1,'← 上一篇')}${chapter+1<sections.length?pager(doc,chapter+1,'下一节 →'):pager(doc+1,0,'下一篇 →')}</footer>
  </article></div>`
 }
@@ -3314,7 +3349,9 @@ function bindNotes(){
   results.innerHTML='<small>匹配 '+hits.length+' 节</small>'+hits.join('')
  })
  input.addEventListener('keydown',e=>{if(!e.isComposing&&e.key==='Enter')results.querySelector('a')?.click()})
- $('.paperBody').addEventListener('click',e=>{
+ $('.paperBody').addEventListener('click',openNoteImage)
+}
+function openNoteImage(e){
   const figure=e.target.closest('.paperImage')
   if(!figure)return
   const box=document.createElement('dialog')
@@ -3325,7 +3362,6 @@ function bindNotes(){
   box.addEventListener('click',e=>{if(e.target.tagName==='IMG')box.classList.toggle('actual');else box.close()})
   box.addEventListener('close',()=>{box.remove();figure.focus()})
   box.showModal()
- })
 }
 
 function moduleLink(){
@@ -3856,6 +3892,138 @@ function nodeSymbol(id){
  const alias={flag:'alu-flags',num:'codes',irq:'io'}
  return nodeGlyphs[alias[key]||key]||nodeGlyphs.syllabus
 }
+// Document, section and optional starting block in the verified Yuque edition.
+const topicNotes={
+ key:[1,4,24],integrity:[1,4,73],algebra:[1,5],division:[1,5,36],
+ null:[4,1,59],join:[4,2],group:[4,1,101],subquery:[4,2,55],
+ closure:[9,4],candidates:[9,4,22],normal:[9,2],decomp:[9,4,83],
+ er:[1,3,34],schedule:[7,1],recovery:[8,2]
+}
+function noteMapControls(){
+ if(id!=='db'||!courseLibrary.length)return ''
+ return '<div class="noteModes"><button type="button" aria-pressed="true">考点图谱</button><button type="button" aria-pressed="false">语雀图谱 · '+courseLibrary.length+' 篇</button></div>'
+}
+function mapNoteBody(doc,section,start=0){
+ const [title,sections]=courseLibrary[doc]
+ const [heading,blocks]=sections[section]
+ return '<article class="paperBody mapPaper"><div class="small">'+esc(title)+'</div><h3>'+esc(heading)+'</h3>'+
+  (start?'<button class="minor" type="button" data-whole>从本节开头阅读 ↑</button>':'')+
+  blocks.slice(start).map((b,i)=>renderNoteBlock(b,start+i,heading)).join('')+
+  '<footer>'+link('db/notes/'+doc+'/'+section,'打开完整笔记目录 →')+'</footer></article>'
+}
+function attachTopicNote(panel,sel,pick){
+ if(!courseLibrary.length||!sel?.startsWith('db-'))return
+ const key=sel.slice(3),ref=topicNotes[key]
+ if(!ref)return
+ const tabs=panel.querySelector('.lessonTabs,.paneSwitch')
+ if(!pick){
+  for(const b of tabs.children)b.setAttribute('aria-pressed','false')
+  for(const section of panel.querySelectorAll('[data-section]'))section.hidden=true
+ }
+ tabs.insertAdjacentHTML('afterbegin','<button type="button" data-pane="note" aria-pressed="'+!pick+'">笔记</button>')
+ const more={
+  integrity:[[3,1]],algebra:[[4,3]],division:[[4,2,81]],null:[[4,1,17],[4,1,101]],
+  join:[[4,2,45]],group:[[4,1,112]],subquery:[[4,2,81],[4,4]],closure:[[9,1],[9,3]],
+  candidates:[[1,4,24]],normal:[[9,5]],decomp:[[9,4,163],[9,5]],schedule:[[7,0],[7,1,21]],recovery:[[8,3],[8,4]]
+ }
+ const branches=(more[key]||[]).map(([i,j,k])=>{
+  const [h,blocks]=courseLibrary[i][1][j]
+  return '<button type="button" data-ref="'+[i,j,k||0].join(',')+'">'+esc(k?blocks[k][1]:h)+' ?</button>'
+ }).join('')
+ tabs.insertAdjacentHTML('afterend','<div data-section="note" '+(pick?'hidden':'')+'><div class="notePaths">'+branches+'</div>'+mapNoteBody(...ref)+'</div>')
+}
+function showMapNote(doc,section,start=0){
+ const tree=$('.noteTree'),panel=$('#kgDetail')
+ const [title,sections]=courseLibrary[doc]
+ const [heading,blocks]=sections[section]
+ const modes=$('.noteModes').children
+ modes[0].setAttribute('aria-pressed','false')
+ modes[1].setAttribute('aria-pressed','true')
+ const first=!kg.reading
+ kg.reading=[doc,section,start]
+ $('.atlas').classList.add('readingNotes')
+ tree.hidden=false
+ if(first){
+  tree.innerHTML='<div class="treeTools"><select aria-label="选择语雀文档">'+courseLibrary.map(([name],i)=>'<option value="'+i+'">'+esc(name)+'</option>').join('')+'</select><input type="search" aria-label="搜索笔记知识点" placeholder="搜索全部笔记、代码"></div><div class="treeHits"></div><div class="treeBranches"></div>'
+ }
+ tree.querySelector('select').value=String(doc)
+ const branch=tree.querySelector('.treeBranches')
+ const node=(j,k,label,current)=>'<button type="button" data-ref="'+[doc,j,k].join(',')+'" aria-current="'+current+'">'+esc(label)+'</button>'
+ const leaves=blocks.map(([kind,v],k)=>kind==='sub'?node(section,k,v,k===start):'').join('')
+ branch.innerHTML='<strong>'+esc(title)+'</strong><div class="treeRow">'+sections.map(([h],j)=>node(j,0,h,j===section)).join('')+'</div>'+
+  (leaves?'<strong>'+esc(heading)+'</strong><div class="treeRow leaves">'+leaves+'</div>':'')
+ tree.querySelector('.treeHits').replaceChildren()
+ tree.querySelector('input').value=''
+ panel.classList.remove('is-guide')
+ panel.innerHTML=(innerWidth<960?'<div class="kgSideTitle">语雀笔记<button class="atlasClose" type="button">收起并返回图谱 ↑</button></div>':'')+mapNoteBody(doc,section,start)
+ panel.scrollTop=0
+ if(innerWidth<960&&!first)panel.scrollIntoView({block:'start'})
+}
+function findMapNotes(q){
+  const hits=[]
+  if(q)courseLibrary.forEach(([title,sections],i)=>sections.forEach(([h,blocks],j)=>{
+   let sub=0
+   const found=new Set()
+   function add(k,label){
+    if(found.has(k))return
+    found.add(k)
+    hits.push('<button type="button" data-ref="'+[i,j,k].join(',')+'"><small>'+esc(title)+' · '+esc(h)+'</small>'+esc(label)+'</button>')
+   }
+   if((title+h).toLowerCase().includes(q))add(0,h)
+   blocks.forEach(([kind,v],k)=>{
+    if(kind==='sub')sub=k
+    if(kind==='image'||kind==='board')return
+    const text=String(v),at=text.toLowerCase().indexOf(q)
+    if(at>=0)add(sub,text.slice(Math.max(0,at-10),at+32))
+   })
+  }))
+  return hits
+}
+function bindNoteMap(){
+ const modes=$('.noteModes')
+ if(!modes)return
+ const tree=$('.noteTree'),panel=$('#kgDetail')
+ modes.children[0].onclick=()=>{
+  kg.reading=null
+  tree.hidden=true
+  $('.atlas').classList.remove('readingNotes')
+  modes.children[0].setAttribute('aria-pressed','true')
+  modes.children[1].setAttribute('aria-pressed','false')
+  applyGraphHighlight()
+ }
+ modes.children[1].onclick=()=>showMapNote(...(kg.reading||topicNotes[kg.selected?.slice(3)]||[0,0]))
+ tree.addEventListener('change',e=>{
+  if(e.target.matches('select'))showMapNote(Number(e.target.value),0)
+ })
+ $('.atlas').addEventListener('click',e=>{
+  const button=e.target.closest('[data-ref]')
+  if(!button)return
+  const fromSearch=button.closest('#atlasResults,.notePaths')
+  if(fromSearch){
+   $('#atlasFind').value=''
+   kg.query=''
+   atlasSearch()
+  }
+  showMapNote(...button.dataset.ref.split(',').map(Number))
+  if(fromSearch&&innerWidth<960)panel.scrollIntoView({block:'start'})
+ })
+ tree.addEventListener('input',e=>{
+  if(!e.target.matches('input'))return
+  const q=e.target.value.trim().toLowerCase(),hits=findMapNotes(q)
+  tree.querySelector('.treeHits').innerHTML=q?hits.join('')||'没有匹配的笔记':''
+ })
+ panel.addEventListener('click',openNoteImage)
+ panel.addEventListener('click',e=>{
+  if(e.target.closest('[data-whole]')){
+   if(kg.reading)showMapNote(kg.reading[0],kg.reading[1])
+   else{
+    const [doc,j]=topicNotes[kg.selected.slice(3)]
+    panel.querySelector('.mapPaper').outerHTML=mapNoteBody(doc,j)
+    panel.scrollTop=0
+   }
+  }
+ })
+}
 function graphView(target){
  const g=c.graph
  if(!g)return crumbs()+note('本科目暂未配置知识图谱。')
@@ -3897,7 +4065,7 @@ function graphView(target){
    ${lines.map((line,i)=>`<text class="unitName" x="${compact?0:r+8}" text-anchor="${compact?'middle':'start'}" y="${compact?(lines.length===1?19:13+i*25):(lines.length===1?6:-7+i*26)}">${esc(line)}</text>`).join('')}</g>`
  }).join('')
  const groups=g.groups.map((gr,i)=>`<button class="atlas${i}" type="button" data-cluster="${i}" aria-pressed="false"><i></i>${esc(gr.label)}</button>`).join('')
- return `<section class="atlas"><div class="atlasHead"><span class="small">${g.nodes.length} 节点 · ${g.edges.length} 关系</span>
+ return noteMapControls()+`<section class="atlas"><div class="atlasHead"><span class="small">${g.nodes.length} 节点 · ${g.edges.length} 关系</span>
  <input id="atlasFind" type="search" placeholder="搜索知识点或题干" aria-label="搜索知识点或题干">
  ${[['all','全部'],['must','必考'],['key','重点'],['wrong','有错题']].map(([v,l])=>btn('kg-filter',l,'kgChip',v)).join('')}
  <button id="atlasDraw" class="btn">抽一道题</button></div>
@@ -3906,7 +4074,7 @@ function graphView(target){
  <button type="button" class="mapNext" aria-label="下一章">›</button>`:'<div class="atlasKey">'+groups+'</div>'}
  <span id="atlasHint">点击节点学习 · 点击连线查看关系</span>${compact?'':'<button id="atlasAll" type="button" aria-pressed="false">全部连线</button>'}</div>
  <div id="atlasResults" aria-live="polite"></div>
- <div class="atlasBody"><div class="atlasMap" id="kgWrap">
+ <div class="atlasBody"><div class="atlasMap" id="kgWrap"><div class="noteTree" hidden></div>
  ${compact?'':'<div class="boardTitle"><b>'+g.nodes.length+' 个知识点　·　'+g.edges.length+' 条关系</b><span>点选知识点查看解读　·　点击连线查看关系</span></div>'}
  <div class="atlasScroll"><svg id="kgSvg" class="kgSvg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 ${w} ${h}" role="group" tabindex="0" aria-label="${esc(c.title)}知识点关系图，方向键移动，加减键缩放，按 0 复位"><defs><marker id="signalArrow" markerWidth="9" markerHeight="9" refX="25" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z"/></marker></defs><g class="atlasScene">${paths}${nodes}</g></svg></div>
  ${compact?'<div class="mapFoot"><span aria-live="polite" class="mapCount"></span><button id="atlasAll" type="button" aria-pressed="false">全部连线</button></div>':''}</div>
@@ -3931,6 +4099,13 @@ function atlasSearch(){
   el.classList.toggle('is-hidden',!onPage||!visible)
  })
  results.innerHTML=kg.query||kg.filter!=='all'?matches.length?matches.map(t=>btn('kg-select',esc(t.title),'btn',t.id)).join(''):'没有匹配的知识点，请更换关键词或筛选条件。':''
+ if(id==='db'&&kg.query&&kg.filter==='all'&&courseLibrary.length){
+  const hits=findMapNotes(kg.query)
+  if(hits.length){
+   if(!matches.length)results.replaceChildren()
+   results.insertAdjacentHTML('beforeend','<div class="treeHits">'+hits.join('')+'</div>')
+  }
+ }
  $('#atlasDraw').disabled=!c.examples.some(x=>matches.some(t=>t.id===x.topicId))
  document.querySelectorAll('[data-cluster]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cluster===kg.filter)))
 }
@@ -4056,6 +4231,12 @@ function atlasBind(svg){
    return
   }
   if(!e.target.closest('.atlasClose'))return
+  if(kg.reading){
+   panel.classList.add('is-guide')
+   $('.noteTree').scrollIntoView({block:'center'})
+   $('.noteTree [aria-current=true]')?.focus({preventScroll:true})
+   return
+  }
   const node=svg.querySelector('.is-selected')
   kg.selected=null
   applyGraphHighlight()
@@ -4137,6 +4318,7 @@ function applyGraphHighlight(pick){
  const fromReader=panel.contains(document.activeElement)
  panel.innerHTML=(sel&&!matchMedia('(min-width:960px)').matches?'<div class="kgSideTitle">知识点解读<button class="atlasClose" type="button">收起并返回图谱 ↑</button></div>':'')+graphDetailHtml(sel,pick)
  if(fromReader)panel.querySelector('.lessonPage h2')?.focus({preventScroll:true})
+ attachTopicNote(panel,sel,pick)
  panel.scrollTop=0
  if(sel){
   const node=svg.querySelector('.is-selected')
@@ -4279,9 +4461,11 @@ function observeMapWidth(svg,gestures){
 function bindGraph(){
  const mq=matchMedia('(max-width: 760px)')
  const resize=()=>{
+  const reading=kg.reading
   disposeLab()
   $('.mapSlot').innerHTML=graphView(kg.selected)
   bindGraph()
+  if(reading)showMapNote(...reading)
  }
  mq.addEventListener('change',resize)
  const svg=$('#kgSvg')
@@ -4300,7 +4484,7 @@ function bindGraph(){
   $('.mapNext').addEventListener('click',()=>go(kg.page+1))
  }
  const desktop=matchMedia('(min-width:960px)')
- const refreshDetail=()=>applyGraphHighlight()
+ const refreshDetail=()=>kg.reading?showMapNote(...kg.reading):applyGraphHighlight()
  const disposeSplit=bindLessonSplit()
  const disposeFit=observeMapWidth(svg,gestures)
  desktop.addEventListener('change',refreshDetail)
@@ -4312,6 +4496,7 @@ function bindGraph(){
  }
  applyGraphHighlight()
  atlasBind(svg)
+ bindNoteMap()
  svg.addEventListener('click',e=>{
   const node=e.target.closest('.kgNode')
   kg.selected=node?node.dataset.node:null
@@ -4554,7 +4739,14 @@ function render(){
  main.innerHTML=html
  if($('#adderRoot'))disposeLab=globalThis.mountAdder($('#adderRoot'))
  if($('#cpuRoot'))disposeLab=globalThis.mountCPU($('#cpuRoot'))
- if(kg)bindGraph()
+ if(kg){
+  bindGraph()
+  const note=fields.get('note')
+  if(id==='db'&&/^\d+\.\d+$/.test(note)){
+   const [doc,section]=note.split('.').map(Number)
+   if(courseLibrary[doc]?.[1][section])showMapNote(doc,section)
+  }
+ }
  document.querySelectorAll('.topNav a').forEach(a=>{
   const nav=a.dataset.nav
   const active=(nav==='home'&&!c&&id!=='sources')||(nav==='sources'&&(id==='sources'||mode==='sources'))
