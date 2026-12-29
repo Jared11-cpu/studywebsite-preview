@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-eJvKDnol7nwVcAIG2kLHRWJLPdz/ST6bNhHIkX4mWPY='; style-src 'sha256-sbfZygjtPAsbfwO/pmg7uIyMHfCKF3JjydXopH8EHbg='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-uXA/zDgwS/RX0/xcVcUca6Nu0lxhPfpN8lCTY0MZTg8='; style-src 'sha256-rRG6o62YHy/OOepePE2Yry5sTFfF3KqPgr5Jv4NybaM='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>期末复习站</title>
 <style>/* ============================================================================
@@ -2357,7 +2357,13 @@ dialog.paperLight{position:fixed;inset:0;width:96vw;max-width:96vw;height:92dvh;
 .topicMap .atlas #kgDetail .kgStart{display:block;width:100%;padding:11px 10px;border-bottom:1px solid var(--line)}
 @media(min-width:960px){
  body:has(.topicMap) :is(header .wrap,main.wrap){width:min(1730px,calc(100% - 40px))}
- .topicMap .atlas{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,32vw,500px);gap:0 16px;border:none;background:transparent;box-shadow:none;overflow:visible}
+ .topicMap .atlas{display:grid;grid-template-columns:minmax(0,1fr) var(--lesson-width,40%);gap:0 16px;border:none;background:transparent;box-shadow:none;overflow:visible}
+ .lessonSplit{grid-column:2;grid-row:1/5;position:absolute;inset:0 auto 0 -16px;width:16px;z-index:3;cursor:col-resize;touch-action:none;display:grid;place-items:center}
+ .lessonSplit::before,.lessonSplit::after{content:"";grid-area:1/1;border-radius:6px}
+ .lessonSplit::before{height:100%;width:2px;background:var(--line)}
+ .lessonSplit::after{height:54px;width:6px;background:color-mix(in srgb,var(--accent-link) 50%,var(--surface));box-shadow:0 0 0 2px var(--surface)}
+ .lessonSplit:is(:hover,:focus-visible)::after,.splitting .lessonSplit::after{background:var(--accent-link)}
+ .atlas.splitting{user-select:none;cursor:col-resize}
  .topicMap .atlas::before{grid-column:1;grid-row:1/5;display:block}
  .topicMap .atlas .atlasBody{display:contents}
  .topicMap .atlas :is(.atlasHead,.atlasBar,#atlasResults,.atlasMap){grid-column:1}
@@ -2379,6 +2385,7 @@ dialog.paperLight{position:fixed;inset:0;width:96vw;max-width:96vw;height:92dvh;
  .topicMap .atlas #kgSvg .kgNode .unitName{font-size:14.5px}
  .topicMap .atlas .atlasMap{border-radius:0}
 }
+@media(max-width:959px){.lessonSplit{display:none}}
 @media(min-width:960px){
  .topicMap .atlas .atlasScroll #kgSvg{max-height:max(454px,calc(100dvh - 300px))}
  .topicMap .atlas #kgSvg .kgNode .unitName{font-size:17.5px}
@@ -3900,6 +3907,7 @@ function graphView(target){
  ${compact?'':'<div class="boardTitle"><b>'+g.nodes.length+' 个知识点　·　'+g.edges.length+' 条关系</b><span>点选知识点查看解读　·　点击连线查看关系</span></div>'}
  <div class="atlasScroll"><svg id="kgSvg" class="kgSvg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 ${w} ${h}" role="group" tabindex="0" aria-label="${esc(c.title)}知识点关系图，方向键移动，加减键缩放，按 0 复位"><defs><marker id="signalArrow" markerWidth="9" markerHeight="9" refX="25" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z"/></marker></defs><g class="atlasScene">${paths}${nodes}</g></svg></div>
  ${compact?'<div class="mapFoot"><span aria-live="polite" class="mapCount"></span><button id="atlasAll" type="button" aria-pressed="false">全部连线</button></div>':''}</div>
+ <div class="lessonSplit" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="kgDetail" aria-label="调整知识点解读宽度" title="左右拖动调整宽度，双击恢复默认"></div>
  <aside id="kgDetail" aria-label="知识点解读" tabindex="-1" aria-live="polite"></aside><button class="mapShade" aria-label="关闭解读" type="button" tabindex="-1"></button></div></section>`
 }
 function atlasVisible(t){
@@ -3922,6 +3930,70 @@ function atlasSearch(){
  results.innerHTML=kg.query||kg.filter!=='all'?matches.length?matches.map(t=>btn('kg-select',esc(t.title),'btn',t.id)).join(''):'没有匹配的知识点，请更换关键词或筛选条件。':''
  $('#atlasDraw').disabled=!c.examples.some(x=>matches.some(t=>t.id===x.topicId))
  document.querySelectorAll('[data-cluster]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cluster===kg.filter)))
+}
+function bindLessonSplit(){
+ const handle=$('.lessonSplit'),atlas=handle.closest('.atlas')
+ const key='studywebsite.lessonWidth'
+ let ratio=.4,drag=null
+ try{
+  const saved=Number(localStorage.getItem(key))
+  if(saved>=.2&&saved<=.6)ratio=saved
+ }catch{}
+ // Keep dynamic dimensions in a stylesheet under the strict style policy.
+ const sheet=new CSSStyleSheet()
+ sheet.insertRule('.topicMap .atlas {}')
+ document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet]
+ const width=()=>atlas.clientWidth-16
+ const min=()=>Math.max(300,Math.ceil(width()*.2))
+ const max=()=>Math.floor(Math.min(width()*.6,width()-510))
+ const clamp=v=>Math.max(min(),Math.min(max(),Math.round(v)))
+ function paint(){
+  if(!handle.offsetWidth)return
+  const value=clamp(width()*ratio)
+  sheet.cssRules[0].style.setProperty('--lesson-width',value+'px')
+  handle.setAttribute('aria-valuemin',min())
+  handle.setAttribute('aria-valuemax',max())
+  handle.setAttribute('aria-valuenow',value)
+  handle.setAttribute('aria-valuetext',value+' 像素')
+ }
+ function save(){
+  try{localStorage.setItem(key,String(ratio))}catch{}
+ }
+ function set(value){
+  ratio=value===null ? .4 : clamp(value)/width()
+  paint()
+ }
+ handle.addEventListener('pointerdown',e=>{
+  if(e.button!==0||drag)return
+  handle.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,x:e.clientX,start:clamp(width()*ratio)}
+  atlas.classList.add('splitting')
+ })
+ handle.addEventListener('pointermove',e=>{
+  if(drag?.id===e.pointerId)set(drag.start+drag.x-e.clientX)
+ })
+ handle.addEventListener('lostpointercapture',e=>{
+  if(drag?.id!==e.pointerId)return
+  drag=null
+  atlas.classList.remove('splitting')
+  save()
+ })
+ handle.addEventListener('dblclick',()=>{set(null);save()})
+ handle.addEventListener('keydown',e=>{
+  const current=clamp(width()*ratio)
+  const keys={ArrowLeft:current+24,ArrowRight:current-24,Home:max(),End:min(),Enter:null}
+  if(!Object.hasOwn(keys,e.key))return
+  e.preventDefault()
+  set(keys[e.key])
+  save()
+ })
+ const observer=new ResizeObserver(paint)
+ observer.observe(atlas)
+ paint()
+ return ()=>{
+  observer.disconnect()
+  document.adoptedStyleSheets=document.adoptedStyleSheets.filter(s=>s!==sheet)
+ }
 }
 function atlasBind(svg){
  $('.mapShade').addEventListener('click',()=>$('.atlasClose')?.click())
@@ -4184,8 +4256,10 @@ function bindGraph(){
  }
  const desktop=matchMedia('(min-width:960px)')
  const refreshDetail=()=>applyGraphHighlight()
+ const disposeSplit=bindLessonSplit()
  desktop.addEventListener('change',refreshDetail)
  disposeLab=()=>{
+  disposeSplit()
   mq.removeEventListener('change',resize)
   desktop.removeEventListener('change',refreshDetail)
  }
