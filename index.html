@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-uXA/zDgwS/RX0/xcVcUca6Nu0lxhPfpN8lCTY0MZTg8='; style-src 'sha256-rRG6o62YHy/OOepePE2Yry5sTFfF3KqPgr5Jv4NybaM='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-+6WR3Yhd4v4EovpYtDx0isiNORDos9kKX+jQnqmU2zQ='; style-src 'sha256-CQoIwdtpJEiTgcq/QHI1PupD4Jop/0LZHJRNSvauR80='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>期末复习站</title>
 <style>/* ============================================================================
@@ -2388,6 +2388,7 @@ dialog.paperLight{position:fixed;inset:0;width:96vw;max-width:96vw;height:92dvh;
 @media(max-width:959px){.lessonSplit{display:none}}
 @media(min-width:960px){
  .topicMap .atlas .atlasScroll #kgSvg{max-height:max(454px,calc(100dvh - 300px))}
+ .topicMap .atlas .atlasScroll #kgSvg.slimMap{max-height:max(510px,calc(100dvh - 290px))}
  .topicMap .atlas #kgSvg .kgNode .unitName{font-size:17.5px}
  .topicMap .atlas .atlasHead{padding-block:6px}
  .topicMap .atlas .atlasBar{padding-block:0}
@@ -3681,7 +3682,7 @@ function atlasSpanningTree(g,pos){
  return {set:treeSet,score:cur}
 }
 // Score shallow curves against adjacent dots and their reading lanes.
-function networkCurve(a,b,pos,compact){
+function networkCurve(a,b,pos,compact,width=1040,height=660){
  const offset=compact?19:0,dx=b.x-a.x,dy=b.y-a.y
  const length=Math.hypot(dx,dy)||1
  let best=Infinity,path
@@ -3692,7 +3693,7 @@ function networkCurve(a,b,pos,compact){
   for(let i=1;i<24;i++){
    const t=i/24,u=1-t
    const x=u*u*a.x+2*t*u*cx+t*t*b.x,y=u*u*a.y+2*t*u*cy+t*t*b.y
-   if(x<6||x>(compact?342:1034)||y<offset+6||(!compact&&y>654))score+=500
+   if(x<6||x>(compact?342:width-6)||y<offset+6||(!compact&&y>height-6))score+=500
    for(const p of pos.values()){
     if(compact&&p.group!==a.group)continue
     if(p!==a&&p!==b&&Math.hypot(p.x-x,p.y-y)<25)score+=40
@@ -4231,6 +4232,45 @@ function graphGestures(svg){
  })
  return {draw,reset}
 }
+// Reflow only the coordinates. Keep the same nodes, active edges and lesson.
+function observeMapWidth(svg,gestures){
+ if(kg.page!==null)return ()=>{}
+ const wide=kg.pos,slim=new Map()
+ const rows=Math.ceil(wide.size/3)
+ // Fill neighbouring slots by chapter, with the busiest node near the centre.
+ let index=0
+ for(const [key,p] of wide){
+  const row=Math.floor(index/3),col=[1,0,2][index%3]
+  slim.set(key,{...p,x:28+col*227+(row%2)*6,y:43+row*84+(col===1?-9:6)})
+  index++
+ }
+ const cables=[...svg.querySelectorAll('.atlasCable')]
+ const nodes=[...svg.querySelectorAll('.kgNode')]
+ const layout=(pos,w,h)=>({pos,w,h,curves:c.graph.edges.map(e=>networkCurve(pos.get(e.from),pos.get(e.to),pos,false,w,h))})
+ const original={pos:wide,w:1040,h:660,curves:cables.map(el=>el.querySelector('path').getAttribute('d'))}
+ let narrow
+ function fit(){
+  const small=svg.parentElement.clientWidth<740
+  if(small===(kg.pos===slim))return
+  if(small&&!narrow)narrow=layout(slim,712,rows*84)
+  const {pos,w,h,curves}=small?narrow:original
+  kg.pos=pos
+  svg.classList.toggle('slimMap',small)
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`)
+  for(const node of nodes){
+   const p=pos.get(node.dataset.node)
+   node.setAttribute('transform',`translate(${p.x} ${p.y})`)
+  }
+  cables.forEach((el,i)=>{
+   for(const path of el.querySelectorAll('path'))path.setAttribute('d',curves[i])
+  })
+  gestures.draw()
+ }
+ const observer=new ResizeObserver(fit)
+ observer.observe(svg.parentElement)
+ fit()
+ return ()=>observer.disconnect()
+}
 function bindGraph(){
  const mq=matchMedia('(max-width: 760px)')
  const resize=()=>{
@@ -4257,9 +4297,11 @@ function bindGraph(){
  const desktop=matchMedia('(min-width:960px)')
  const refreshDetail=()=>applyGraphHighlight()
  const disposeSplit=bindLessonSplit()
+ const disposeFit=observeMapWidth(svg,gestures)
  desktop.addEventListener('change',refreshDetail)
  disposeLab=()=>{
   disposeSplit()
+  disposeFit()
   mq.removeEventListener('change',resize)
   desktop.removeEventListener('change',refreshDetail)
  }
