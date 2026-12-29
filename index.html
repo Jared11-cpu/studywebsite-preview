@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-Qy6jir0EHl0ER+wr4FiOvmBa3z3CLrCUtOfMOYcBJck='; style-src 'sha256-m2WHhMkWFoGIRVpo6IjGMAjJMkqkJQShjDGQOW3yIVI='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-3Z8AGKOHZpSEJzmYrQ8cNvuD15nPdtighJsOGHYOU18='; style-src 'sha256-m2WHhMkWFoGIRVpo6IjGMAjJMkqkJQShjDGQOW3yIVI='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>期末复习站</title>
 <style>/* ============================================================================
@@ -2733,7 +2733,7 @@ const briefs={"co-syllabus":["把题型分值换算成可检查的得分步骤�
 const $=s=>document.querySelector(s)
 const main=$('main'), dialog=$('dialog')
 const titles={db:'数据库',co:'计算机组成原理',asm:'汇编语言'}
-const local=location.protocol.startsWith('file')
+const local=true
 let courses={},ready=false,client=null
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 function codeBlock(text){
@@ -2750,7 +2750,7 @@ const btn=(a,s,cls='btn',value='')=>`<button type="button" class="${cls}" data-a
 const bar=(n,m)=>`<progress value="${n}" max="${m||1}" aria-label="完成进度"></progress>`
 const list=(arr,tag='ul')=>`<${tag}>${arr.map(s=>'<li>'+rich(s)+'</li>').join('')}</${tag}>`
 const note=s=>'<div class="note">'+s+'</div>'
-const key=id=>'final-study.v1.'+id
+const key=id=>'studywebsite.preview.v1.'+id
 const cache={},raws={}
 let storage=true, conflict=false
 const MAX_RETAKES=5,MAX_ATTEMPTS=MAX_RETAKES+1
@@ -2881,7 +2881,7 @@ function localTools(){
     try{
      if(!storage||conflict)throw Error()
      const next=subjects.map(k=>JSON.stringify(data[k]))
-     localStorage.setItem('review.offline.previous',JSON.stringify(cache))
+     localStorage.setItem('studywebsite.preview.previous',JSON.stringify(cache))
      try{subjects.forEach((k,i)=>localStorage.setItem(key(k),next[i]))}
      catch(error){
       for(const k of subjects)raws[k]==null?localStorage.removeItem(key(k)):localStorage.setItem(key(k),raws[k])
