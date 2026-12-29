@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-3Z8AGKOHZpSEJzmYrQ8cNvuD15nPdtighJsOGHYOU18='; style-src 'sha256-m2WHhMkWFoGIRVpo6IjGMAjJMkqkJQShjDGQOW3yIVI='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-w3UWYhhxM90S0MJ77KXRKpvIzpXUXmUoiAX9qblmd8A=' 'sha256-8U46PF8zA4+Kqn+Scy3j0scC5JLxN5wzYjhPOf7dqpU=' 'sha256-eJvKDnol7nwVcAIG2kLHRWJLPdz/ST6bNhHIkX4mWPY='; style-src 'sha256-sbfZygjtPAsbfwO/pmg7uIyMHfCKF3JjydXopH8EHbg='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>期末复习站</title>
 <style>/* ============================================================================
@@ -2393,6 +2393,38 @@ dialog.paperLight{position:fixed;inset:0;width:96vw;max-width:96vw;height:92dvh;
 .topicMap .atlas #kgSvg .nodeSymbol{fill:none;stroke:white;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .topicMap .atlas #kgSvg .kgNode .pearl{fill:color-mix(in srgb,var(--tone) 82%,#0a2648)}
 .topicMap .atlas #kgSvg .kgNode:is(:hover,:focus-visible,.is-selected) .pearl{stroke-width:2.5}
+
+/* Desktop lesson facing the map */
+@media(min-width:960px){
+ .topicMap .atlas #kgDetail:not([hidden]){padding:0 15px 18px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;background:color-mix(in srgb,var(--surface) 84%,transparent)}
+ .lessonBar,.lessonTabs,.lessonTools{display:flex;align-items:center;gap:5px}
+ .lessonBar{position:sticky;top:0;margin:0 -15px;padding:9px 15px 7px;z-index:2;background:color-mix(in srgb,var(--surface) 89%,transparent);backdrop-filter:blur(16px);color:var(--water-ink);font-size:13px}
+ .lessonBar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .lessonBar button:not(.atlasClose){font:20px/1 system-ui;width:36px;height:36px;min-height:36px;border:1px solid var(--line);border-radius:50%;color:var(--ink)}
+ .lessonBar small{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+ .topicMap .atlas #kgDetail .lessonPage h2{font-size:clamp(19px,1.52vw,24px);line-height:1.35;margin:5px 0 10px}
+ .lessonTabs{border-bottom:1px solid var(--line);margin-bottom:13px;gap:16px}
+ .lessonTabs button{padding:6px 3px 9px;font-weight:600;font-size:14px;border-bottom:2px solid transparent;color:var(--water-ink)}
+ .lessonTabs [aria-pressed=true]{color:var(--accent-link);border-color:currentColor}
+ .lessonTabs button:hover,.lessonBar button:hover{color:var(--accent-link);background:var(--accent-soft)}
+ .lessonDesk{background:linear-gradient(125deg,#101c32,#182942);color:#edf4ff;border-radius:14px;box-shadow:0 6px 16px #13264a1a;overflow:hidden}
+ .lessonTools{padding:8px;border-bottom:1px solid #ffffff20;flex-wrap:wrap}
+ .lessonTools button{font-weight:500;font-size:13px;line-height:1.5;padding:6px 8px;color:#c8d5e5;border-radius:8px}
+ .lessonTools button:hover,.lessonTools [aria-pressed=true]{color:#9ceaff;background:#244365}
+ .lessonTools .copyPart{margin-left:auto;color:#a2d7ff}
+ .lessonDesk [data-reading]{padding:14px 16px 17px;font-size:15px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+ .lessonDesk :is(ol,ul,li){color:inherit;margin-block:4px}
+ .lessonDesk li::marker{color:#7cdefa}
+ .lessonCore{padding:14px 16px;margin:14px 0 18px;border:1px solid color-mix(in srgb,#22b995 36%,var(--line));border-radius:14px;background:color-mix(in srgb,#30c8a0 6%,var(--surface));font-size:15px}
+ .lessonCore strong{color:color-mix(in srgb,#079377 70%,var(--ink));margin-right:10px}
+ .lessonCore p{margin:7px 0;line-height:1.8}
+ .lessonPage .kgRelBtn{background:var(--surface);border-radius:12px}
+ .lessonPage .kgRelBtn:hover{background:var(--accent-soft)}
+}
+@media(min-width:960px) and (prefers-reduced-motion:no-preference){
+ .lessonPage,.lessonPage [data-section],.lessonDesk [data-reading]{animation:lessonReveal .19s ease-out}
+ @keyframes lessonReveal{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
@@ -3684,6 +3716,9 @@ function atlasLinks(tid){
 }
 
 function graphDetailHtml(tid,pick){
+ const desktop=matchMedia('(min-width:960px)').matches
+ const selected=!!tid
+ if(desktop&&!tid)tid=(c.topics.find(t=>t.level==='must')||c.topics[0])?.id
  if(!tid){
   const total=c.topics.length
   const learned=c.topics.filter(t=>s.seen[t.id]||c.examples.some(x=>x.topicId===t.id&&s.practice[x.id]?.done)).length
@@ -3705,6 +3740,39 @@ function graphDetailHtml(tid,pick){
   if(!ot)return ''
   return '<button type="button" class="kgRelBtn" data-action="kg-select" data-value="'+esc(otherId)+'"><b>'+esc(ot.title)+'</b><span class="small">'+esc(REL_LABEL[e.rel])+' · '+esc(e.label)+'</span></button>'
  }
+ const related=prevEdges.map(e=>relBtn(e.from,e)).concat(nextEdges.map(e=>relBtn(e.to,e))).join('')
+ const quiz='<div class="boardChoices">'+m.exs.map((x,i)=>'<button type="button" data-example="'+esc(x.id)+'" aria-pressed="'+(targetEx===x)+'">第 '+(i+1)+' 题</button>').join('')+'</div><div class="boardPaper">'+atlasQuiz(targetEx)+'</div>'
+ if(desktop){
+  const [core,demo,trap]=briefs[tid]||[t.summary,t.points.join(' '),t.pitfalls.join(' ')]
+  const i=c.topics.indexOf(t)
+  const step=(d,label)=>{
+   const next=c.topics[(i+d+c.topics.length)%c.topics.length]
+   return `<button type="button" data-action="kg-select" data-value="${esc(next.id)}" aria-label="${label} · ${esc(next.title)}" title="${esc(next.title)}">${d<0?'‹':'›'}</button>`
+  }
+  return `<div class="lessonBar"><span>${esc(t.chapter)}</span>
+    ${selected?'<button class="atlasClose" type="button" title="清除图谱选中状态">总览</button>':''}
+    ${step(-1,'上一个')}<small>${i+1} / ${c.topics.length}</small>${step(1,'下一个')}</div>
+   <article class="lessonPage">
+    <h2 tabindex="-1">${esc(t.title)}</h2>
+    <div class="lessonTabs">
+     <button type="button" data-pane="explain" aria-pressed="${!pick}">精讲</button>
+     ${targetEx?`<button type="button" data-pane="quiz" aria-pressed="${!!pick}">例题 ${m.exs.length}</button>`:''}
+     <button type="button" data-pane="links" aria-pressed="false">关联 ${prevEdges.length+nextEdges.length}</button>
+    </div>
+    <div data-section="explain" ${pick?'hidden':''}>
+     <div class="lessonDesk">
+      <div class="lessonTools"><button type="button" data-part="demo" aria-pressed="true">解题示范</button><button type="button" data-part="steps" aria-pressed="false">步骤</button><button type="button" data-part="trap" aria-pressed="false">易错点</button><button type="button" class="copyPart">复制</button></div>
+      <div data-reading="demo">${esc(demo)}</div>
+      <div data-reading="steps" hidden>${list(t.points,'ol')}</div>
+      <div data-reading="trap" hidden>${esc(trap)}${list(t.pitfalls)}</div>
+     </div>
+     <div class="lessonCore"><strong>核心原理</strong>${levelBadge(t)}<p>${esc(core)}</p>${link(detailPath('topic/'+tid),'阅读全文 →','minor')}</div>
+     <h3>接着学</h3><div class="kgRelList">${related}</div>
+    </div>
+    <div data-section="quiz" ${pick?'':'hidden'}>${quiz}</div>
+    <div data-section="links" hidden><h3>与本节的联系</h3><div class="kgRelList">${related}</div></div>
+   </article>`
+ }
  return '<div class="kgDetailHead">'+levelBadge(t)+'<span class="tag stTag st-'+m.state+'">'+esc(m.label)+'</span></div>'+
   '<h2>'+esc(t.title)+'</h2><div class="small">'+esc(t.chapter)+'</div>'+
   '<div class="paneSwitch"><button type="button" data-pane="explain" aria-pressed="'+!pick+'">考点精讲</button><button type="button" data-pane="quiz" aria-pressed="'+!!pick+'">例题 '+m.exs.length+'</button><button type="button" data-pane="links" aria-pressed="false">关联 '+(prevEdges.length+nextEdges.length)+'</button></div>'+
@@ -3714,7 +3782,7 @@ function graphDetailHtml(tid,pick){
   '<div class="kgMetaRow small"><span>阅读状态：'+(m.seen?'已读':'未读')+'</span><span>例题进度：'+m.doneCnt+' / '+m.exs.length+'</span><span>错题数：'+m.wrongCnt+'</span></div>'+
   '<div class="actions">'+link(detailPath('topic/'+tid),'进入知识点学习','btn primary')+(targetEx?link(detailPath('q/'+targetEx.id+'/topic'),'做相关例题','btn'):'')+'</div>'+
   link(here('briefs/'+tid),'看考前干货 →','minor')+'</div>'+
-  '<div data-section="quiz" '+(pick?'':'hidden')+'><div class="boardChoices">'+m.exs.map((x,i)=>'<button type="button" data-example="'+esc(x.id)+'" aria-pressed="'+(targetEx===x)+'">第 '+(i+1)+' 题</button>').join('')+'</div><div class="boardPaper">'+atlasQuiz(targetEx)+'</div></div>'+
+  '<div data-section="quiz" '+(pick?'':'hidden')+'>'+quiz+'</div>'+
   '<div data-section="links" hidden>'+
   (prevEdges.length?'<h3>前置与来源（'+prevEdges.length+'）</h3><div class="kgRelList">'+prevEdges.map(e=>relBtn(e.from,e)).join('')+'</div>':'')+
   (nextEdges.length?'<h3>后续与关联（'+nextEdges.length+'）</h3><div class="kgRelList">'+nextEdges.map(e=>relBtn(e.to,e)).join('')+'</div>':'')+'</div>'
@@ -3882,6 +3950,25 @@ function atlasBind(svg){
  svg.addEventListener('keydown',follow)
  $('#kgDetail').addEventListener('click',e=>{
   const panel=e.currentTarget
+  const part=e.target.closest('[data-part]')
+  if(part){
+   for(const button of panel.querySelectorAll('[data-part]'))button.setAttribute('aria-pressed',String(button===part))
+   for(const block of panel.querySelectorAll('[data-reading]'))block.hidden=block.dataset.reading!==part.dataset.part
+   return
+  }
+  const copy=e.target.closest('.copyPart')
+  if(copy){
+   const reading=panel.querySelector('[data-reading]:not([hidden])')
+   const feedback=msg=>{
+    copy.textContent=msg
+    setTimeout(()=>{copy.textContent='复制'},1500)
+   }
+   Promise.resolve().then(()=>navigator.clipboard.writeText(reading.innerText)).then(()=>feedback('已复制'),()=>{
+    getSelection().selectAllChildren(reading)
+    feedback('请手动复制')
+   })
+   return
+  }
   const tab=e.target.closest('[data-pane]')
   if(tab){
    for(const button of panel.querySelectorAll('[data-pane]'))button.setAttribute('aria-pressed',String(button===tab))
@@ -3972,7 +4059,9 @@ function applyGraphHighlight(pick){
  panel.classList.toggle('is-guide',!sel)
  svg.querySelector('.tracing')?.classList.remove('tracing')
  $('#atlasHint').textContent=sel?c.graph.nodes.find(n=>n.id===sel).label+' · '+(neighbors.size-1)+' 个相邻节点':'点击节点学习 · 点击连线查看关系'
- panel.innerHTML=(sel?'<div class="kgSideTitle">知识点解读<button class="atlasClose" type="button">返回图谱 ×</button></div>':'')+graphDetailHtml(sel,pick)
+ const fromReader=panel.contains(document.activeElement)
+ panel.innerHTML=(sel&&!matchMedia('(min-width:960px)').matches?'<div class="kgSideTitle">知识点解读<button class="atlasClose" type="button">返回图谱 ×</button></div>':'')+graphDetailHtml(sel,pick)
+ if(fromReader)panel.querySelector('.lessonPage h2')?.focus({preventScroll:true})
  panel.scrollTop=0
  if(sel){
   const node=svg.querySelector('.is-selected')
@@ -4093,7 +4182,13 @@ function bindGraph(){
   $('.mapPrev').addEventListener('click',()=>go(kg.page-1))
   $('.mapNext').addEventListener('click',()=>go(kg.page+1))
  }
- disposeLab=()=>mq.removeEventListener('change',resize)
+ const desktop=matchMedia('(min-width:960px)')
+ const refreshDetail=()=>applyGraphHighlight()
+ desktop.addEventListener('change',refreshDetail)
+ disposeLab=()=>{
+  mq.removeEventListener('change',resize)
+  desktop.removeEventListener('change',refreshDetail)
+ }
  applyGraphHighlight()
  atlasBind(svg)
  svg.addEventListener('click',e=>{
